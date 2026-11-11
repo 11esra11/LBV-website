@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import CategoryStrip from './CategoryStrip.astro';
+import NewsTicker from './NewsTicker.astro';
+import UpcomingEvents from './UpcomingEvents.astro';
+import ImpactCta from './ImpactCta.astro';
+import InstagramFeed from './InstagramFeed.astro';
+import Partners from './Partners.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title={t('home.title')} description={t('home.description')}>
+  <Hero lang={lang} />
+  <CategoryStrip lang={lang} />
+  <NewsTicker lang={lang} />
+  <UpcomingEvents lang={lang} />
+  <ImpactCta lang={lang} />
+  <InstagramFeed lang={lang} />
+  <Partners lang={lang} />
+</Layout>

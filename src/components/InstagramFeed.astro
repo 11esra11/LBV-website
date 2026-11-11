@@ -1,0 +1,139 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const handle = '@lbv_darmstadt';
+const profileUrl = 'https://www.instagram.com/lbv_darmstadt/';
+
+// ➜ Gerçek gönderi: { image: '/instagram/1.jpg', url: 'https://www.instagram.com/p/XXXX/' }
+const posts: { image?: string; url?: string }[] = [{}, {}, {}, {}, {}, {}];
+
+const postAlt = t('instagram.postAlt').replace('{handle}', handle);
+
+const igGradient = 'linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)';
+const tileGradients = [
+  'linear-gradient(135deg, #f09433, #dc2743)',
+  'linear-gradient(135deg, #104F8E, #0B3A6A)',
+  'linear-gradient(135deg, #dc2743, #bc1888)',
+  'linear-gradient(135deg, #DE8602, #e6683c)',
+  'linear-gradient(135deg, #bc1888, #104F8E)',
+  'linear-gradient(135deg, #0B3A6A, #DE8602)',
+];
+
+const igIcon = {
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': 2,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  'aria-hidden': 'true',
+} as const;
+---
+
+<section class="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="instagram-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start gap-4">
+          <span
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-md"
+            style={`background:${igGradient}`}
+            aria-hidden="true"
+          >
+            <svg class="h-7 w-7" viewBox="0 0 24 24" {...igIcon}>
+              <rect width="20" height="20" x="2" y="2" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-accent">{t('instagram.eyebrow')}</p>
+            <h2 id="instagram-heading" class="mt-1 text-2xl font-bold text-primary sm:text-3xl">
+              {t('instagram.heading')}
+            </h2>
+            <p class="mt-1 text-base font-semibold text-slate-800">
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline-offset-4 hover:text-primary hover:underline"
+              >
+                {handle}
+                <span class="sr-only">({t('a11y.newTab')})</span>
+              </a>
+            </p>
+            <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              {t('instagram.text')}
+            </p>
+          </div>
+        </div>
+
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-semibold text-white shadow-md transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+          style={`background:${igGradient}`}
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" {...igIcon}>
+            <rect width="20" height="20" x="2" y="2" rx="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+          {t('instagram.cta')}
+          <span class="sr-only">({t('a11y.newTab')})</span>
+        </a>
+      </div>
+
+      <ul role="list" class="mt-8 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
+        {
+          posts.map((p, i) => {
+            const bg = `background:${tileGradients[i % tileGradients.length]}`;
+            return (
+              <li>
+                {p.image && p.url ? (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group block aspect-square overflow-hidden rounded-2xl shadow-sm"
+                  >
+                    <img
+                      src={p.image}
+                      alt={postAlt}
+                      width="400"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span class="sr-only">({t('a11y.newTab')})</span>
+                  </a>
+                ) : (
+                  <div
+                    class="flex aspect-square items-center justify-center rounded-2xl text-white/80 shadow-sm"
+                    style={bg}
+                    aria-hidden="true"
+                  >
+                    <svg class="h-8 w-8" viewBox="0 0 24 24" {...igIcon}>
+                      <rect width="20" height="20" x="2" y="2" rx="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  </div>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </div>
+</section>

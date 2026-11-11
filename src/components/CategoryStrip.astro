@@ -1,0 +1,53 @@
+---
+import { BookOpen, Music, Users, HeartHandshake, Coffee, UsersRound } from 'lucide-astro';
+import type { Lang, UIKey } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const platformsHref = getLocalizedPath('/plattformen', lang);
+
+// Her kategori için ayrı ikon rengi 
+const items: { icon: typeof BookOpen; key: UIKey; slug: string; color: string }[] = [
+  { icon: BookOpen, key: 'cat.education', slug: 'bildung-lernen', color: 'text-slate-800' },
+  { icon: Music, key: 'cat.culture', slug: 'kultur-musik', color: 'text-amber-500' },
+  { icon: Users, key: 'cat.youth', slug: 'jugend-engagement', color: 'text-teal-600' },
+  { icon: HeartHandshake, key: 'cat.integration', slug: 'dialog-integration', color: 'text-orange-600' },
+  { icon: Coffee, key: 'cat.cafe', slug: 'lesecafe', color: 'text-emerald-700' },
+  { icon: UsersRound, key: 'cat.women', slug: 'frauenplattform', color: 'text-purple-600' },
+];
+---
+
+<section class="relative z-20 -mt-6 sm:-mt-8 mb-8 px-4 sm:px-6 lg:px-8" aria-label={t('cat.label')}>
+  <div class="mx-auto max-w-6xl rounded-2xl border border-slate-100 bg-white p-2 sm:p-3 shadow-lg">
+    <ul 
+      role="list" 
+      class="grid grid-cols-2 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 sm:grid-cols-3 lg:grid-cols-6"
+    >
+      {
+        items.map(({ icon: Icon, key, slug, color }, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`} class="flex">
+            <a
+              href={`${platformsHref}#${slug}`}
+              class="group flex w-full flex-col items-center justify-center rounded-xl p-3 text-center transition-colors hover:bg-slate-50"
+            >
+              <!-- Üstte Ortalı Renkli İkon -->
+              <div class={`mb-2 flex h-10 w-10 items-center justify-center transition-transform group-hover:scale-110 ${color}`}>
+                <Icon class="h-7 w-7" aria-hidden="true" />
+              </div>
+
+              <!-- Altta Ortalı Metin -->
+              <span class="text-xs font-bold leading-tight text-slate-900 group-hover:text-primary sm:text-sm">
+                {t(key)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import { Clock, MapPin, ChevronRight } from 'lucide-astro';
+import type { Lang, UIKey } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const allHref = `${getLocalizedPath('/aktuelles', lang)}#veranstaltungen`;
+
+const locales = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB' } as const;
+const loc = locales[lang];
+
+const source: { n: number; iso: string; time: string; location: string }[] = [
+  { n: 2, iso: '2026-11-21', time: '18:00', location: 'Darmstadt' },
+  { n: 3, iso: '2026-12-12', time: '19:00', location: 'Luisen Bildungsverein' },
+  { n: 4, iso: '2027-01-18', time: '17:00', location: 'Darmstadt' },
+  { n: 1, iso: '2027-02-20', time: '18:00', location: 'Vereinsräume Darmstadt' },
+];
+
+const today = new Date().toISOString().slice(0, 10);
+const part = (d: Date, o: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...o }).format(d).replace('.', '');
+
+const events = source
+  .filter((e) => e.iso >= today)
+  .sort((a, b) => a.iso.localeCompare(b.iso))
+  .slice(0, 3)
+  .map((e) => {
+    const d = new Date(`${e.iso}T12:00:00Z`);
+    return {
+      iso: e.iso,
+      weekday: part(d, { weekday: 'short' }).toLocaleUpperCase(loc),
+      day: part(d, { day: 'numeric' }),
+      month: part(d, { month: 'short' }),
+      time: e.time,
+      location: e.location,
+      title: t(`events.${e.n}.title` as UIKey),
+    };
+  });
+---
+
+<section id="veranstaltungen" class="bg-leaf-light/40 py-10 sm:py-14 border-y border-leaf/10" aria-labelledby="events-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    
+    <!-- Başlık ve Tümünü Gör Linki -->
+    <div class="flex items-center justify-between gap-3 mb-8" data-reveal>
+      <h2 id="events-heading" class="text-2xl font-extrabold text-primary sm:text-3xl">
+        {t('events.title')}
+      </h2>
+      <a
+        href={allHref}
+        class="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-primary hover:text-primary-dark transition-colors"
+      >
+        {t('events.all')}
+        <ChevronRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    {
+      events.length > 0 ? (
+        /* Yan Yana 3'lü Izgara & Aralarında Dikey Bölücüler */
+        <ul role="list" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 gap-6 md:gap-0">
+          {events.map((e, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`} class="md:px-6 first:md:pl-0 last:md:pr-0">
+              <article class="flex items-start gap-4">
+                
+                <!-- Sol Taraf: Belirginleştirilmiş Beyaz Kart/Gölge Çerçeveli Tarih Kutusu -->
+                <time
+                  datetime={e.iso}
+                  class="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-white border-2 border-leaf/25 py-3 text-center leading-tight shadow-md transition-all duration-300 hover:border-leaf hover:shadow-lg"
+                >
+                  <span class="text-xs font-black uppercase tracking-wider text-accent-dark">{e.weekday}</span>
+                  <span class="my-0.5 text-xl font-extrabold text-primary leading-none">{e.day}</span>
+                  <span class="text-xs font-bold text-leaf-dark">{e.month}</span>
+                </time>
+
+                <!-- Sağ Taraf: Başlık, Saat ve Konum -->
+                <div class="min-w-0 flex-1 space-y-2">
+                  <h3 class="text-base font-bold leading-snug text-slate-900 hover:text-primary transition-colors">
+                    {e.title}
+                  </h3>
+
+                  <!-- Saat ve Konum Bilgisi -->
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600 pt-1">
+                    <span class="inline-flex items-center gap-1.5">
+                      <Clock class="h-4 w-4 text-leaf" aria-hidden="true" />
+                      {e.time} Uhr
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <MapPin class="h-4 w-4 text-leaf" aria-hidden="true" />
+                      {e.location}
+                    </span>
+                  </div>
+                </div>
+
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-600">
+          {t('events.empty')}
+        </p>
+      )
+    }
+
+  </div>
+</section>

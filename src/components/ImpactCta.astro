@@ -1,0 +1,108 @@
+---
+import { Users, LayoutGrid, CalendarDays, Heart, ChevronRight } from 'lucide-astro';
+import type { Lang, UIKey } from '../i18n/ui';
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const donateHref = getLocalizedPath('/spenden', lang);
+const joinHref = getLocalizedPath('/mitglied-werden', lang);
+
+// ➜ Gerçek rakamlarla güncelle
+const stats: { value: number; suffix: string; labelKey: UIKey; icon: typeof Users }[] = [
+  { value: 300, suffix: '+', labelKey: 'impact.participants', icon: Users },
+  { value: 10, suffix: '+', labelKey: 'impact.offers', icon: LayoutGrid },
+  { value: 25, suffix: '+', labelKey: 'impact.events', icon: CalendarDays },
+  { value: 50, suffix: '+', labelKey: 'impact.volunteers', icon: Heart },
+];
+---
+
+<section class="bg-white py-8 sm:py-10" aria-labelledby="band-heading">
+  <div class="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
+    <!-- Sol: Sayaçlar -->
+    <dl data-reveal class="grid grid-cols-2 gap-3 rounded-2xl bg-primary p-4 sm:grid-cols-4 sm:p-5 lg:col-span-3">
+      {
+        stats.map(({ icon: Icon, value, suffix, labelKey }, i) => (
+          <div class="flex flex-col-reverse items-center rounded-xl bg-white/10 px-2 py-3 text-center ring-1 ring-white/15">
+            <dt class="mt-1 text-xs font-medium text-slate-200 sm:text-sm">{t(labelKey)}</dt>
+            <dd class="flex flex-col items-center">
+              <span class:list={['flex h-9 w-9 items-center justify-center rounded-lg text-white', i % 2 === 0 ? 'bg-accent' : 'bg-leaf']}>
+                <Icon class="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span class="sr-only">{value}{suffix}</span>
+              <span
+                class="mt-2 text-2xl font-extrabold tabular-nums text-white sm:text-3xl"
+                data-count-to={value}
+                data-suffix={suffix}
+                aria-hidden="true"
+              >
+                {value}{suffix}
+              </span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Sağ: Bağış çağrısı -->
+    <div
+      data-reveal
+      style="--reveal-delay:120ms"
+      class="flex flex-col justify-center gap-4 rounded-2xl bg-gradient-to-br from-accent-dark to-accent p-5 text-white shadow-md sm:p-6 lg:col-span-2"
+    >
+      <h2 id="band-heading" class="text-xl font-bold leading-snug sm:text-2xl">{t('band.title')}</h2>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={donateHref}
+          class="inline-flex items-center gap-1 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-primary-light"
+        >
+          {t('band.donate')}
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a
+          href={joinHref}
+          class="inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
+        >
+          {t('cta.join')}
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('[data-count-to]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.countTo ?? 0);
+      const suffix = el.dataset.suffix ?? '';
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / 1400, 1);
+        el.textContent = `${Math.round(target * (1 - Math.pow(1 - p, 3)))}${suffix}`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = `0${suffix}`;
+      requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          run(entry.target as HTMLElement);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach((el) => io.observe(el));
+  }
+</script>

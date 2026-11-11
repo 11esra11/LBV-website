@@ -1,0 +1,481 @@
+---
+import { Check, ChevronDown, ExternalLink, Globe, Menu, X } from 'lucide-astro';
+import { languages, type Lang } from '../i18n/ui';
+import {
+  getLangFromUrl,
+  useTranslations,
+  stripLang,
+  getLocalizedPath,
+} from '../i18n/utils';
+import { site } from '../config/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
+
+const isActive = (path: string) =>
+  currentPath === path || currentPath.startsWith(`${path}/`);
+
+type Child = { label: string; href: string; active: boolean; dot: string };
+type NavItem =
+  | { kind: 'external'; label: string; href: string }
+  | { kind: 'link'; label: string; href: string; active: boolean }
+  | { kind: 'menu'; id: string; label: string; href: string; active: boolean; children: Child[] };
+
+const platformChildren: Child[] = [
+  { label: t('platforms.kids.title'), href: getLocalizedPath('/plattformen/kinderplattform', lang), active: isActive('/plattformen/kinderplattform'), dot: 'bg-accent' },
+  { label: t('platforms.youth.title'), href: getLocalizedPath('/plattformen/jugendplattform', lang), active: isActive('/plattformen/jugendplattform'), dot: 'bg-primary' },
+  { label: t('cat.women'), href: getLocalizedPath('/plattformen/frauenplattform', lang), active: isActive('/plattformen/frauenplattform'), dot: 'bg-leaf' },
+];
+
+const link = (key: Parameters<typeof t>[0], path: string): NavItem => ({
+  kind: 'link',
+  label: t(key),
+  href: getLocalizedPath(path, lang),
+  active: isActive(path),
+});
+
+const nav: NavItem[] = [
+  { kind: 'external', label: t('nav.tutoring'), href: site.fokusUrl },
+  link('nav.dialog', '/dialog-integration'),
+  {
+    kind: 'menu',
+    id: 'platforms',
+    label: t('nav.platforms'),
+    href: getLocalizedPath('/plattformen', lang),
+    active: isActive('/plattformen'),
+    children: platformChildren,
+  },
+  link('nav.projects', '/projekte'),
+  link('nav.news', '/aktuelles'),
+  link('nav.about', '/ueber-uns'),
+  link('nav.contact', '/kontakt'),
+];
+
+const langOrder: Lang[] = ['de', 'en', 'tr'];
+const langs = langOrder.map((code) => ({
+  code,
+  label: code.toUpperCase(),
+  name: languages[code],
+  href: getLocalizedPath(currentPath, code),
+  active: code === lang,
+}));
+
+const homeHref = getLocalizedPath('/', lang);
+const donateHref = getLocalizedPath('/spenden', lang);
+const joinHref = getLocalizedPath('/mitglied-werden', lang);
+
+const navLink = 'inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium transition-colors';
+const btnDonate =
+  'inline-flex items-center justify-center rounded-full border-2 border-primary bg-transparent px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white';
+const btnJoin =
+  'inline-flex items-center justify-center rounded-full border-2 border-accent bg-accent px-4 py-1.5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:border-accent-dark hover:bg-accent-dark hover:text-white';
+const dropItem =
+  'flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150';
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-[1536px] items-center justify-between gap-3 px-4 sm:px-6 desk:h-[72px] desk:px-8">
+    <!-- Logo + Name -->
+    <a href={homeHref} class="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3" aria-label={t('a11y.logo')}>
+      <img 
+        src="/lbv-logo/logokesik.jpg" 
+        alt="" 
+        class="h-10 w-auto shrink-0 object-contain" 
+      />
+      <span class="text-sm font-bold leading-tight text-primary sm:text-base">
+        Luisen Bildungsverein <span class="text-accent-dark">e.V.</span>
+      </span>
+    </a>
+
+    <!-- Desktop-Navigation -->
+    <nav class="hidden desk:flex desk:items-center desk:gap-0.5" aria-label={t('a11y.mainNav')}>
+      {
+        nav.map((item) => {
+          if (item.kind === 'external') {
+            return (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[navLink, 'text-leaf-dark hover:bg-leaf-light']}
+              >
+                {item.label}
+                <ExternalLink class="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                <span class="sr-only">({t('a11y.newTab')})</span>
+              </a>
+            );
+          }
+          if (item.kind === 'menu') {
+            return (
+              <div class="group relative" data-dropdown data-hover data-open="false">
+                <div
+                  class:list={[
+                    'inline-flex items-center rounded-md transition-colors',
+                    item.active
+                      ? 'bg-primary-light text-primary'
+                      : 'text-slate-700 hover:bg-primary-light hover:text-primary',
+                  ]}
+                >
+                  <a
+                    href={item.href}
+                    class="rounded-l-md py-2 pl-2.5 pr-1 text-sm font-medium"
+                    aria-current={item.active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                  <button
+                    type="button"
+                    data-dropdown-toggle
+                    aria-expanded="false"
+                    aria-controls={`submenu-${item.id}`}
+                    aria-label={`${t('a11y.submenu')}: ${item.label}`}
+                    class="cursor-pointer rounded-r-md py-2 pl-0.5 pr-2"
+                  >
+                    <ChevronDown
+                      class="h-4 w-4 transition-transform duration-200 group-data-[open=true]:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+
+                <div
+                  id={`submenu-${item.id}`}
+                  data-dropdown-menu
+                  class="invisible absolute left-0 top-full z-50 w-60 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
+                >
+                  <ul role="list" class="flex flex-col gap-0.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5">
+                    {item.children.map((c) => (
+                      <li>
+                        <a
+                          href={c.href}
+                          data-dropdown-item
+                          class:list={[
+                            dropItem,
+                            c.active
+                              ? 'bg-primary-light font-semibold text-primary'
+                              : 'text-slate-700 hover:bg-slate-100 hover:text-primary',
+                          ]}
+                          aria-current={c.active ? 'page' : undefined}
+                        >
+                          <span class:list={['h-2 w-2 shrink-0 rounded-full', c.dot]} aria-hidden="true" />
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          }
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                navLink,
+                item.active
+                  ? 'bg-primary-light text-primary'
+                  : 'text-slate-700 hover:bg-primary-light hover:text-primary',
+              ]}
+              aria-current={item.active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Rechts: Sprache + CTAs + Hamburger -->
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <!-- Sprach-Dropdown -->
+      <div class="group relative" data-dropdown data-open="false">
+        <button
+          type="button"
+          data-dropdown-toggle
+          class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-primary pl-3 pr-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
+          aria-expanded="false"
+          aria-controls="lang-menu"
+          aria-label={`${t('a11y.langSwitch')}: ${languages[lang]}`}
+        >
+          <Globe class="h-[18px] w-[18px]" aria-hidden="true" />
+          <span aria-hidden="true">{lang.toUpperCase()}</span>
+          <ChevronDown
+            class="h-4 w-4 transition-transform duration-200 group-data-[open=true]:rotate-180"
+            aria-hidden="true"
+          />
+        </button>
+
+        <div
+          id="lang-menu"
+          data-dropdown-menu
+          class="invisible absolute right-0 top-full z-50 w-48 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
+        >
+          <ul role="list" class="flex flex-col gap-0.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg ring-1 ring-black/5">
+            {langs.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  hreflang={l.code}
+                  lang={l.code}
+                  data-dropdown-item
+                  class:list={[
+                    dropItem,
+                    'justify-between',
+                    l.active
+                      ? 'bg-primary-light font-semibold text-primary'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-primary',
+                  ]}
+                  aria-current={l.active ? 'true' : undefined}
+                >
+                  <span class="flex items-baseline gap-2">
+                    {l.name}
+                    <span class="text-xs font-medium uppercase text-slate-400">{l.label}</span>
+                  </span>
+                  {l.active && <Check class="h-4 w-4 shrink-0" aria-hidden="true" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Desktop-CTAs -->
+      <div class="hidden desk:flex desk:items-center desk:gap-2">
+        <a href={donateHref} class={btnDonate}>{t('cta.donate')}</a>
+        <a href={joinHref} class={btnJoin}>{t('cta.join')}</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-primary hover:bg-primary-light desk:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label={t('a11y.menu')}
+      >
+        <span data-icon-open><Menu class="h-6 w-6" aria-hidden="true" /></span>
+        <span data-icon-close class="hidden"><X class="h-6 w-6" aria-hidden="true" /></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobiles Menü -->
+  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white desk:hidden">
+    <div class="mx-auto max-w-[1536px] space-y-4 px-4 py-4 sm:px-6">
+      <nav class="flex flex-col gap-0.5" aria-label={t('a11y.mainNav')}>
+        {
+          nav.map((item) => {
+            if (item.kind === 'external') {
+              return (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-1.5 rounded-md px-3 py-3 text-base font-medium text-leaf-dark transition-colors hover:bg-leaf-light"
+                >
+                  {item.label}
+                  <ExternalLink class="h-4 w-4 opacity-70" aria-hidden="true" />
+                  <span class="sr-only">({t('a11y.newTab')})</span>
+                </a>
+              );
+            }
+            if (item.kind === 'menu') {
+              return (
+                <div class="group" data-accordion data-open="false">
+                  <div
+                    class:list={[
+                      'flex items-center rounded-md transition-colors',
+                      item.active ? 'bg-primary-light text-primary' : 'text-slate-700 hover:bg-primary-light hover:text-primary',
+                    ]}
+                  >
+                    <a href={item.href} class="flex-1 px-3 py-3 text-base font-medium" aria-current={item.active ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                    <button
+                      type="button"
+                      data-accordion-toggle
+                      aria-expanded="false"
+                      aria-controls={`m-submenu-${item.id}`}
+                      aria-label={`${t('a11y.submenu')}: ${item.label}`}
+                      class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center"
+                    >
+                      <ChevronDown class="h-5 w-5 transition-transform duration-200 group-data-[open=true]:rotate-180" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <ul
+                    id={`m-submenu-${item.id}`}
+                    role="list"
+                    class="ml-4 hidden border-l-2 border-accent/40 pl-2 group-data-[open=true]:block"
+                  >
+                    {item.children.map((c) => (
+                      <li>
+                        <a
+                          href={c.href}
+                          class:list={[
+                            'flex items-center gap-2.5 rounded-md px-3 py-2.5 text-base transition-colors',
+                            c.active ? 'bg-primary-light font-semibold text-primary' : 'text-slate-700 hover:bg-primary-light hover:text-primary',
+                          ]}
+                          aria-current={c.active ? 'page' : undefined}
+                        >
+                          <span class:list={['h-2 w-2 shrink-0 rounded-full', c.dot]} aria-hidden="true" />
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            }
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-md px-3 py-3 text-base font-medium transition-colors',
+                  item.active ? 'bg-primary-light text-primary' : 'text-slate-700 hover:bg-primary-light hover:text-primary',
+                ]}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href={donateHref} class:list={[btnDonate, 'flex-1 py-2.5']}>{t('cta.donate')}</a>
+        <a href={joinHref} class:list={[btnJoin, 'flex-1 py-2.5']}>{t('cta.join')}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
+
+  /* ---------- Mobiles Menü ---------- */
+  const setMobile = (open: boolean) => {
+    if (!toggle || !menu) return;
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  };
+
+  /* ---------- Dropdowns (Plattformen, Sprache) ---------- */
+  const setDropdown = (root: HTMLElement, open: boolean) => {
+    root.dataset.open = String(open);
+    root.querySelector('[data-dropdown-toggle]')?.setAttribute('aria-expanded', String(open));
+  };
+  const closeDropdowns = (except?: HTMLElement) =>
+    roots.forEach((r) => {
+      if (r !== except) setDropdown(r, false);
+    });
+
+  roots.forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+    const panel = root.querySelector<HTMLElement>('[data-dropdown-menu]');
+    const items = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-dropdown-item]'));
+    if (!btn || !panel) return;
+
+    const focusItem = (i: number) => items[(i + items.length) % items.length]?.focus();
+
+    btn.addEventListener('click', () => {
+      const next = root.dataset.open !== 'true';
+      closeDropdowns(root);
+      setDropdown(root, next);
+      if (next) setMobile(false);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      closeDropdowns(root);
+      setDropdown(root, true);
+      setMobile(false);
+      requestAnimationFrame(() => focusItem(e.key === 'ArrowUp' ? items.length - 1 : 0));
+    });
+
+    panel.addEventListener('keydown', (e) => {
+      const cur = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); focusItem(cur + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); focusItem(cur - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); focusItem(0); }
+      else if (e.key === 'End') { e.preventDefault(); focusItem(items.length - 1); }
+    });
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && root.dataset.open === 'true') {
+        setDropdown(root, false);
+        btn.focus();
+      }
+    });
+
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !root.contains(next)) setDropdown(root, false);
+    });
+
+    // Maus: beim Hovern öffnen (nur Elemente mit data-hover)
+    if (root.hasAttribute('data-hover')) {
+      let timer = 0;
+      root.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        window.clearTimeout(timer);
+        closeDropdowns(root);
+        setDropdown(root, true);
+      });
+      root.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        timer = window.setTimeout(() => setDropdown(root, false), 150);
+      });
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    roots.forEach((r) => {
+      if (!r.contains(e.target as Node)) setDropdown(r, false);
+    });
+  });
+
+  /* ---------- Akkordeon im mobilen Menü ---------- */
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((acc) => {
+    const btn = acc.querySelector<HTMLButtonElement>('[data-accordion-toggle]');
+    btn?.addEventListener('click', () => {
+      const open = acc.dataset.open !== 'true';
+      acc.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ---------- Hamburger ---------- */
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const next = toggle.getAttribute('aria-expanded') !== 'true';
+      setMobile(next);
+      if (next) closeDropdowns();
+    });
+
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMobile(false)));
+
+    // 90rem = Breakpoint "desk" (global.css)
+    window.matchMedia('(min-width: 90rem)').addEventListener('change', (e) => {
+      if (e.matches) setMobile(false);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMobile(false);
+      toggle.focus();
+    }
+  });
+</script>

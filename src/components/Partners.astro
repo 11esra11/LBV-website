@@ -1,0 +1,92 @@
+---
+import PartnerCard from './PartnerCard.astro';
+import type { Lang } from '../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+export interface PartnerItem {
+  name: string;
+  logo: string;
+  url?: string;
+  /** 'partner' (Standard) oder 'sponsor' */
+  type?: 'partner' | 'sponsor';
+}
+
+interface Props {
+  partners?: PartnerItem[];
+  lang?: Lang;
+}
+
+// ➜ Neue Partner/Sponsoren: einfach eine Zeile ergänzen. Eigennamen werden nicht übersetzt.
+const defaultPartners: PartnerItem[] = [
+  { name: 'Time to Help', logo: '/partners/timetohelp.png', url: 'https://www.timetohelp.eu' },
+  { name: 'ABC Akademisches Bildungs-Center e.V.', logo: '/partners/abc.jpg', url: 'https://www.abc-mainz.de/' },
+  { name: 'Avicenna Institut e.V.', logo: '/partners/avicenna.jpg', url: 'https://www.avicenna-ev.de/' },
+  { name: 'Pangea Mathematik Wettbewerb', logo: '/partners/Pangea.png', url: 'https://www.pangea-wettbewerb.de/' },
+  // { name: 'Beispiel GmbH', logo: '/partners/beispiel.png', url: 'https://example.com', type: 'sponsor' },
+];
+
+const { partners = defaultPartners } = Astro.props;
+const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+
+const cooperationPartners = partners.filter((p) => (p.type ?? 'partner') === 'partner');
+---
+
+<section class="bg-slate-50 py-8 sm:py-10 border-b border-slate-200 overflow-hidden" aria-labelledby="partners-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    
+    <!-- Kompakt Başlık -->
+    <div class="text-center mb-6">
+      <h2 id="partners-heading" class="text-sm font-extrabold uppercase tracking-widest text-accent-dark sm:text-base">
+        {t('partners.banner')}
+      </h2>
+      <p class="mt-1 text-lg font-bold text-primary sm:text-xl">
+        {t('partners.subtitle')}
+      </p>
+    </div>
+
+    <!-- Logoların Kayan Band Alanı (Marquee Container) -->
+    <div class="group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+      
+      <!-- 1. Kayan Bant -->
+      <div class="flex shrink-0 animate-marquee items-center gap-6 py-2 pr-6 group-hover:[animation-play-state:paused]">
+        {
+          cooperationPartners.map((p) => (
+            <div class="w-48 shrink-0">
+              <PartnerCard name={p.name} logo={p.logo} url={p.url} lang={lang} />
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- 2. Kayan Bant (Kopya) -->
+      <div class="flex shrink-0 animate-marquee items-center gap-6 py-2 pr-6 group-hover:[animation-play-state:paused]" aria-hidden="true">
+        {
+          cooperationPartners.map((p) => (
+            <div class="w-48 shrink-0">
+              <PartnerCard name={p.name} logo={p.logo} url={p.url} lang={lang} />
+            </div>
+          ))
+        }
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+</style>
