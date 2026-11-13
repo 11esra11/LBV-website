@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../../i18n/ui';
+import type { PageSlug } from '../../config/pages';
+import ThemePage from './ThemePage.astro';
+import PlatformsPage from './PlatformsPage.astro';
+import ProjectsPage from './ProjectsPage.astro';
+import NewsPage from './NewsPage.astro';
+import AboutPage from './AboutPage.astro';
+import ContactPage from './ContactPage.astro';
+import DonatePage from './DonatePage.astro';
+import MembershipPage from './MembershipPage.astro';
+
+interface Props { lang: Lang; slug: PageSlug }
+const { lang, slug } = Astro.props;
+---
+
+{slug === 'dialog-integration' && <ThemePage lang={lang} theme="dialog" />}
+{slug === 'plattformen' && <PlatformsPage lang={lang} />}
+{slug === 'plattformen/kinderplattform' && <ThemePage lang={lang} theme="kids" />}
+{slug === 'plattformen/jugendplattform' && <ThemePage lang={lang} theme="youth" />}
+{slug === 'plattformen/frauenplattform' && <ThemePage lang={lang} theme="women" />}
+{slug === 'projekte' && <ProjectsPage lang={lang} />}
+{slug === 'aktuelles' && <NewsPage lang={lang} />}
+{slug === 'ueber-uns' && <AboutPage lang={lang} />}
+{slug === 'kontakt' && <ContactPage lang={lang} />}
+{slug === 'spenden' && <DonatePage lang={lang} />}
+{slug === 'mitglied-werden' && <MembershipPage lang={lang} />}

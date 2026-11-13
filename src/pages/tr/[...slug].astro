@@ -1,0 +1,11 @@
+---
+import PageRenderer from '../../components/pages/PageRenderer.astro';
+import { pageSlugs } from '../../config/pages';
+
+export function getStaticPaths() {
+  return pageSlugs.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+const { slug } = Astro.props;
+---
+
+<PageRenderer lang="tr" slug={slug} />

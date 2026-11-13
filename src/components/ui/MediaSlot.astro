@@ -1,0 +1,31 @@
+---
+import { publicFileExists } from '../../utils/assets';
+import { icons, tones, type IconName, type Tone } from './theme';
+
+interface Props {
+  src: string;
+  alt?: string;
+  tone?: Tone;
+  icon?: IconName;
+  ratio?: string;
+  class?: string;
+}
+const { src, alt = '', tone = 'primary', icon = 'sparkles', ratio = 'aspect-[4/3]', class: className = '' } = Astro.props;
+const exists = publicFileExists(src);
+const Icon = icons[icon];
+---
+
+<div class:list={['relative overflow-hidden rounded-2xl shadow-sm', ratio, className]}>
+  {
+    exists ? (
+      <img src={src} alt={alt} width="800" height="600" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+    ) : (
+      <div class:list={['flex h-full w-full items-center justify-center bg-gradient-to-br', tones[tone].grad]} aria-hidden="true">
+        <Icon class="h-12 w-12 text-white/40" />
+        {import.meta.env.DEV && (
+          <span class="absolute bottom-2 left-2 rounded bg-black/50 px-2 py-0.5 text-[10px] text-white">public{src}</span>
+        )}
+      </div>
+    )
+  }
+</div>

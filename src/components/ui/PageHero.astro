@@ -1,0 +1,50 @@
+---
+import { ChevronRight } from 'lucide-astro';
+import { tones, type Tone } from './theme';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  tone?: Tone;
+  crumbs?: { label: string; href?: string }[];
+  crumbsLabel?: string;
+}
+const { eyebrow, title, intro, tone = 'accent', crumbs = [], crumbsLabel = '' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-gradient-to-br from-primary to-primary-dark text-white">
+  <div class="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full border-[24px] border-white/10" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    {
+      crumbs.length > 0 && (
+        <nav aria-label={crumbsLabel}>
+          <ol class="flex flex-wrap items-center gap-1 text-xs text-white/80">
+            {crumbs.map((c, i) => (
+              <li class="flex items-center gap-1">
+                {c.href ? (
+                  <a href={c.href} class="underline-offset-2 hover:text-white hover:underline">{c.label}</a>
+                ) : (
+                  <span aria-current="page" class="font-semibold text-white">{c.label}</span>
+                )}
+                {i < crumbs.length - 1 && <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {
+      eyebrow && (
+        <p class:list={['mt-4 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider', tones[tone].solid]}>
+          {eyebrow}
+        </p>
+      )
+    }
+    <h1 class="mt-3 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+    {intro && <p class="mt-3 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{intro}</p>}
+  </div>
+  <div class="absolute inset-x-0 bottom-0 flex h-1" aria-hidden="true">
+    <span class="flex-1 bg-primary"></span><span class="flex-1 bg-accent"></span><span class="flex-1 bg-leaf"></span>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import { Clock, MapPin } from 'lucide-astro';
+import type { Lang } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
+import { events, type EventCategory } from '../../content/events';
+import { common } from '../../content/common';
+import { dateParts, todayIso } from '../../utils/format';
+import { tones, type Tone } from './theme';
+
+interface Props {
+  lang: Lang;
+  category?: EventCategory | EventCategory[];
+  mode?: 'upcoming' | 'past';
+  limit?: number;
+}
+const { lang, category, mode = 'upcoming', limit } = Astro.props;
+const c = common[lang];
+
+const toneOf: Record<EventCategory, Tone> = {
+  dialog: 'primary', kids: 'accent', youth: 'leaf', women: 'leaf', culture: 'accent', tutoring: 'primary',
+};
+const cats = category ? ([] as EventCategory[]).concat(category) : null;
+const today = todayIso();
+const upcoming = mode === 'upcoming';
+
+let list = events
+  .filter((e) => (!cats || cats.includes(e.category)) && (upcoming ? e.iso >= today : e.iso < today))
+  .sort((a, b) => (upcoming ? a.iso.localeCompare(b.iso) : b.iso.localeCompare(a.iso)));
+if (limit) list = list.slice(0, limit);
+
+const contactHref = getLocalizedPath('/kontakt', lang);
+const rows = list.map((e) => {
+  const { title, desc } = e.text[lang];
+  return {
+    id: e.id, iso: e.iso, location: e.location, title, desc,
+    tone: toneOf[e.category],
+    time: `${e.time}${c.clock ? ' ' + c.clock : ''}`,
+    ...dateParts(e.iso, lang),
+    href: `${contactHref}?betreff=${encodeURIComponent(title)}#formular`,
+  };
+});
+---
+
+{
+  rows.length > 0 ? (
+    <ul role="list" class="space-y-2">
+      {rows.map((e, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <article class:list={['flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:gap-4', !upcoming && 'opacity-75']}>
+            <time datetime={e.iso} class:list={['flex w-16 shrink-0 flex-col items-center rounded-lg py-1.5 leading-tight', upcoming ? tones[e.tone].solid : 'bg-slate-200 text-slate-700']}>
+              <span class="text-[11px] font-semibold tracking-wider opacity-80">{e.weekday}</span>
+              <span class="text-sm font-bold">{e.day} {e.month}</span>
+            </time>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-sm font-semibold text-slate-900 sm:text-base">{e.title}</h3>
+              <p class="text-sm text-slate-600">{e.desc}</p>
+              <p class="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-slate-600 sm:text-sm">
+                <span class="inline-flex items-center gap-1.5"><Clock class="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />{e.time}</span>
+                <span class="inline-flex items-center gap-1.5"><MapPin class="h-3.5 w-3.5 text-accent-dark" aria-hidden="true" />{e.location}</span>
+              </p>
+            </div>
+            {upcoming && (
+              <a href={e.href} class="inline-flex shrink-0 items-center justify-center rounded-full border-2 border-accent bg-accent px-5 py-1.5 text-sm font-semibold text-primary-dark transition-colors hover:border-accent-dark hover:bg-accent-dark hover:text-white">
+                {c.register}<span class="sr-only">: {e.title}</span>
+              </a>
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="rounded-xl border border-dashed border-slate-300 bg-white p-5 text-center text-sm text-slate-600">{c.noEvents}</p>
+  )
+}

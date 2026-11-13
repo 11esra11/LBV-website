@@ -45,27 +45,16 @@ const de = {
   'a11y.legalNav': 'Rechtliche Hinweise',
   'a11y.newTab': 'öffnet in neuem Tab',
 
-  /* Hero */
-  'hero.badge': 'Willkommen beim Luisen Bildungsverein e.V. in Darmstadt',
-  'hero.title.before': 'Bildung, Kultur und ',
-  'hero.title.highlight': 'Dialog',
-  'hero.title.after': ' für unsere Gemeinschaft',
-  'hero.text':
-    'Von Kindern über Jugendliche bis zu Erwachsenen: Wir bieten Bildungsförderung, kulturelle Veranstaltungen und einen Raum für Dialog für unsere Gemeinschaft.',
-  'hero.cta.offers': 'Unsere Angebote',
-  'hero.imageAlt': 'Veranstaltung des Luisen Bildungsvereins',
-  'hero.illustrationAlt': 'Illustration: Bildung, Kultur und Dialog',
-  'hero.card.line1': 'Für Kinder, Jugendliche',
-  'hero.card.line2': 'und Erwachsene',
-
-    /* Hero (kompakt) */
-  'hero.slogan.before': 'Gemeinsam ',
-  'hero.slogan.highlight': 'bilden, begegnen',
-  'hero.slogan.after': ' und gestalten.',
+/* Hero (kompakt) */
+  'hero.eyebrow': 'Luisen Bildungsverein e.V. · Seit 1998',
+  'hero.slogan.before': 'Wissen teilen, ',
+  'hero.slogan.highlight': 'Brücken bauen',
+  'hero.slogan.after': ', Generationen verbinden.',
   'hero.lead':
-    'Der Luisen Bildungsverein e.V. in Darmstadt verbindet Bildung, Kultur und Dialog für Kinder, Jugendliche und Erwachsene.',
+    'Ob Nachhilfe, kreative Kinderförderung, junge Hochschulgruppen oder interkultureller Dialog: Bei uns engagieren sich zugewanderte Akademikerinnen und Akademiker – darunter Lehrkräfte, Ärztinnen und Ingenieure – ehrenamtlich für Bildung, Chancengleichheit und ein lebendiges Miteinander in Darmstadt.',
   'hero.cta.discover': 'Unsere Angebote entdecken',
   'hero.cta.participate': 'Mitmachen',
+  'hero.imageAlt': 'Veranstaltung des Luisen Bildungsvereins',
 
   /* Kategorien */
   'cat.label': 'Unsere Themenbereiche',
@@ -228,27 +217,16 @@ const tr: Dict = {
   'a11y.legalNav': 'Yasal bilgiler',
   'a11y.newTab': 'yeni sekmede açılır',
 
-  /* Hero */
-  'hero.badge': "Darmstadt'taki Luisen Bildungsverein e.V.'ye hoş geldiniz",
-  'hero.title.before': 'Topluluğumuz için eğitim, kültür ve ',
-  'hero.title.highlight': 'diyalog',
-  'hero.title.after': '',
-  'hero.text':
-    'Çocuklardan gençlere ve yetişkinlere kadar topluluğumuz için eğitim desteği, kültürel etkinlikler ve diyalog ortamı sunuyoruz.',
-  'hero.cta.offers': 'Faaliyetlerimiz',
-  'hero.imageAlt': 'Luisen Bildungsverein etkinliği',
-  'hero.illustrationAlt': 'İllüstrasyon: eğitim, kültür ve diyalog',
-  'hero.card.line1': 'Çocuklar, gençler',
-  'hero.card.line2': 've yetişkinler için',
-
-    /* Hero (kompakt) */
-  'hero.slogan.before': 'Birlikte ',
-  'hero.slogan.highlight': 'öğrenelim, buluşalım',
-  'hero.slogan.after': ' ve üretelim.',
+ /* Hero (kompakt) */
+  'hero.eyebrow': 'Luisen Bildungsverein e.V. · 1998’den Beri',
+  'hero.slogan.before': 'Bilgiyi paylaşıyor, ',
+  'hero.slogan.highlight': 'köprüler kuruyor',
+  'hero.slogan.after': ', nesilleri buluşturuyoruz.',
   'hero.lead':
-    "Darmstadt'taki Luisen Bildungsverein e.V., çocuklar, gençler ve yetişkinler için eğitim, kültür ve diyaloğu bir araya getirir.",
+    'Etüt desteğinden çocuklara yönelik yaratıcı atölyelere, genç üniversite gruplarından kültürlerarası diyaloğa kadar her alanda yanınızdayız. Aramıza katılan öğretmen, doktor ve mühendis gibi akademisyenlerin gönüllü emeğiyle Darmstadt’ta eğitim, fırsat eşitliği ve canlı bir topluluk hayatı inşa ediyoruz.',
   'hero.cta.discover': 'Faaliyetlerimizi keşfedin',
-  'hero.cta.participate': 'Katıl',
+  'hero.cta.participate': 'Bize katılın',
+  'hero.imageAlt': 'Luisen Bildungsverein etkinliği',
 
   /* Kategorien */
   'cat.label': 'Çalışma alanlarımız',
@@ -407,27 +385,16 @@ const en: Dict = {
   'a11y.legalNav': 'Legal information',
   'a11y.newTab': 'opens in a new tab',
 
-  /* Hero */
-  'hero.badge': 'Welcome to Luisen Bildungsverein e.V. in Darmstadt',
-  'hero.title.before': 'Education, culture and ',
-  'hero.title.highlight': 'dialogue',
-  'hero.title.after': ' for our community',
-  'hero.text':
-    'From children to young people and adults: we offer educational support, cultural events and a space for dialogue for our community.',
-  'hero.cta.offers': 'Our Programs',
-  'hero.imageAlt': 'Event of Luisen Bildungsverein',
-  'hero.illustrationAlt': 'Illustration: education, culture and dialogue',
-  'hero.card.line1': 'For children, young people',
-  'hero.card.line2': 'and adults',
-
-    /* Hero (kompakt) */
-  'hero.slogan.before': 'Learn, meet and ',
-  'hero.slogan.highlight': 'create',
-  'hero.slogan.after': ' together.',
+/* Hero (kompakt) */
+  'hero.eyebrow': 'Luisen Bildungsverein e.V. · Since 1998',
+  'hero.slogan.before': 'Sharing knowledge, ',
+  'hero.slogan.highlight': 'building bridges',
+  'hero.slogan.after': ', connecting generations.',
   'hero.lead':
-    'Luisen Bildungsverein e.V. in Darmstadt brings together education, culture and dialogue for children, young people and adults.',
+    'From tutoring and creative children’s programs to student groups and intercultural dialogue: dedicated academics—including teachers, doctors, and engineers—volunteer with us to promote education, equal opportunities, and a vibrant community in Darmstadt.',
   'hero.cta.discover': 'Discover our programs',
   'hero.cta.participate': 'Get involved',
+  'hero.imageAlt': 'Event at Luisen Bildungsverein',
 
   /* Kategorien */
   'cat.label': 'Our areas of work',

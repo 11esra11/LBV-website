@@ -1,0 +1,165 @@
+---
+import { Send } from 'lucide-astro';
+import type { Lang } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
+import { site } from '../../config/site';
+import type { L } from '../../content/common';
+
+interface Props {
+  lang: Lang;
+  topics: { value: string; label: string }[];
+  defaultTopic?: string;
+}
+const { lang, topics, defaultTopic } = Astro.props;
+
+const f: L<Record<string, string>> = {
+  de: {
+    name: 'Name', email: 'E-Mail', phone: 'Telefon (optional)', topic: 'Anliegen', message: 'Nachricht',
+    consent1: 'Ich habe die ', consent2: 'Datenschutzerklärung', consent3: ' gelesen und stimme der Verarbeitung meiner Angaben zu.',
+    send: 'Nachricht senden', required: 'Pflichtfelder sind mit * markiert.', sending: 'Wird gesendet …',
+    success: 'Vielen Dank! Ihre Nachricht wurde gesendet.',
+    error: 'Das Senden hat nicht geklappt. Bitte schreiben Sie uns direkt per E-Mail.',
+    mailto: 'Ihr E-Mail-Programm wird geöffnet. Bitte senden Sie die Nachricht dort ab.',
+    prefix: 'Anmeldung zur Veranstaltung: ',
+  },
+  tr: {
+    name: 'Ad Soyad', email: 'E-posta', phone: 'Telefon (isteğe bağlı)', topic: 'Konu', message: 'Mesaj',
+    consent1: '', consent2: 'Gizlilik politikasını', consent3: ' okudum ve bilgilerimin işlenmesini kabul ediyorum.',
+    send: 'Mesajı gönder', required: '* ile işaretli alanlar zorunludur.', sending: 'Gönderiliyor …',
+    success: 'Teşekkürler! Mesajınız gönderildi.',
+    error: 'Gönderilemedi. Lütfen bize doğrudan e-posta ile yazın.',
+    mailto: 'E-posta programınız açılıyor. Lütfen mesajı oradan gönderin.',
+    prefix: 'Etkinlik kaydı: ',
+  },
+  en: {
+    name: 'Name', email: 'Email', phone: 'Phone (optional)', topic: 'Topic', message: 'Message',
+    consent1: 'I have read the ', consent2: 'privacy policy', consent3: ' and agree to the processing of my data.',
+    send: 'Send message', required: 'Fields marked * are required.', sending: 'Sending …',
+    success: 'Thank you! Your message has been sent.',
+    error: 'Sending failed. Please email us directly.',
+    mailto: 'Your email app is opening. Please send the message from there.',
+    prefix: 'Event registration: ',
+  },
+};
+const s = f[lang];
+const privacyHref = getLocalizedPath('/datenschutz', lang);
+const input =
+  'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30';
+const label = 'block text-sm font-semibold text-slate-800';
+---
+
+<form
+  id="lbv-form"
+  method="post"
+  class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+  data-endpoint={site.formEndpoint}
+  data-email={site.org.email}
+  data-sending={s.sending}
+  data-success={s.success}
+  data-error={s.error}
+  data-mailto={s.mailto}
+  data-prefix={s.prefix}
+>
+  <p class="text-xs text-slate-600">{s.required}</p>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="f-name" class={label}>{s.name} *</label>
+      <input id="f-name" name="name" type="text" required autocomplete="name" class={input} />
+    </div>
+    <div>
+      <label for="f-email" class={label}>{s.email} *</label>
+      <input id="f-email" name="email" type="email" required autocomplete="email" class={input} />
+    </div>
+    <div>
+      <label for="f-phone" class={label}>{s.phone}</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" class={input} />
+    </div>
+    <div>
+      <label for="f-topic" class={label}>{s.topic}</label>
+      <select id="f-topic" name="topic" class={input}>
+        {topics.map((t) => <option value={t.value} selected={t.value === defaultTopic}>{t.label}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="f-message" class={label}>{s.message} *</label>
+    <textarea id="f-message" name="message" rows="5" required class={input}></textarea>
+  </div>
+
+  <!-- Spam-Falle (für Menschen unsichtbar) -->
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="flex items-start gap-2">
+    <input id="f-consent" name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary" />
+    <label for="f-consent" class="text-sm text-slate-700">
+      {s.consent1}<a href={privacyHref} class="font-semibold text-primary underline underline-offset-2">{s.consent2}</a>{s.consent3} *
+    </label>
+  </div>
+
+  <button type="submit" class="inline-flex items-center gap-2 rounded-full border-2 border-accent bg-accent px-6 py-2.5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:border-accent-dark hover:bg-accent-dark hover:text-white disabled:opacity-60">
+    <Send class="h-4 w-4" aria-hidden="true" />{s.send}
+  </button>
+
+  <p data-status role="status" aria-live="polite" class="rounded-lg text-sm empty:hidden"></p>
+</form>
+
+<script>
+  const form = document.getElementById('lbv-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const msg = form.elements.namedItem('message') as HTMLTextAreaElement;
+    const topic = form.elements.namedItem('topic') as HTMLSelectElement;
+    const has = (v: string) => Array.from(topic.options).some((o) => o.value === v);
+
+    // Vorbelegung aus der URL: ?betreff=... (Veranstaltung) und ?typ=...
+    const params = new URLSearchParams(location.search);
+    const subject = params.get('betreff');
+    const typ = params.get('typ');
+    if (subject && !msg.value) {
+      msg.value = `${form.dataset.prefix ?? ''}${subject}\n\n`;
+      if (has('event')) topic.value = 'event';
+    }
+    if (typ && has(typ)) topic.value = typ;
+
+    const show = (text: string, ok: boolean) => {
+      status.textContent = text;
+      status.className = `rounded-lg px-4 py-3 text-sm ${ok ? 'bg-leaf-light text-leaf-dark' : 'bg-red-50 text-red-800'}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('website')) return; // Bot
+      const endpoint = form.dataset.endpoint;
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+      if (endpoint) {
+        btn.disabled = true;
+        show(form.dataset.sending ?? '', true);
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('send failed');
+          form.reset();
+          show(form.dataset.success ?? '', true);
+        } catch {
+          show(form.dataset.error ?? '', false);
+        } finally {
+          btn.disabled = false;
+        }
+      } else {
+        const topicText = topic.selectedOptions[0]?.text ?? '';
+        const body = [
+          `Name: ${data.get('name')}`,
+          `E-Mail: ${data.get('email')}`,
+          `Tel: ${data.get('phone') || '-'}`,
+          '',
+          `${data.get('message')}`,
+        ].join('\n');
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`${topicText} – ${data.get('name')}`)}&body=${encodeURIComponent(body)}`;
+        show(form.dataset.mailto ?? '', true);
+      }
+    });
+  }
+</script>

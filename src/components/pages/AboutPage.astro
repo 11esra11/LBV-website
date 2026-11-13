@@ -1,0 +1,85 @@
+---
+import { Quote } from 'lucide-astro';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../ui/PageHero.astro';
+import MediaSlot from '../ui/MediaSlot.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { aboutPage as p } from '../../content/about';
+import { common } from '../../content/common';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = common[lang];
+const copy = p.copy[lang];
+const crumbs = [{ label: t('nav.home'), href: getLocalizedPath('/', lang) }, { label: copy.title }];
+---
+
+<Layout lang={lang} title={copy.title} description={copy.intro}>
+  <PageHero eyebrow={copy.title} title={copy.title} intro={copy.intro} crumbs={crumbs} crumbsLabel={c.crumbs} />
+
+  <section class="bg-white py-8 sm:py-10">
+    <div class="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+      <div data-reveal>
+        <h2 class="text-2xl font-bold text-primary sm:text-3xl">{copy.storyTitle}</h2>
+        <div class="mt-3 space-y-3 text-base leading-relaxed text-slate-700">{copy.story.map((s) => <p>{s}</p>)}</div>
+        <figure class="mt-5 rounded-xl border-l-4 border-accent bg-accent/10 p-4">
+          <Quote class="h-5 w-5 text-accent-dark" aria-hidden="true" />
+          <figcaption class="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-600">{copy.mottoLabel}</figcaption>
+          <blockquote class="mt-1 text-xl font-bold text-primary">{copy.motto}</blockquote>
+          {copy.mottoNote && <p class="text-sm text-slate-600">{copy.mottoNote}</p>}
+        </figure>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms">
+        <MediaSlot src="/pages/about-1998.jpg" alt={copy.storyTitle} tone="primary" ratio="aspect-[4/3]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-8 sm:py-10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.timelineTitle}</h2>
+      <ol class="mt-5 space-y-5 border-l-2 border-primary/30 pl-6">
+        {p.timeline.map((e, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`} class="relative">
+            <span class="absolute -left-[34px] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-accent shadow" aria-hidden="true"></span>
+            <p class="text-sm font-bold text-accent-dark">{e.year[lang]}</p>
+            <h3 class="text-base font-bold text-slate-900">{e.text[lang].title}</h3>
+            <p class="text-sm text-slate-600">{e.text[lang].text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-white py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.todayTitle}</h2>
+      <div data-reveal class="mt-3 grid max-w-5xl gap-4 text-base leading-relaxed text-slate-700 md:grid-cols-2">{copy.today.map((s) => <p>{s}</p>)}</div>
+
+      <h2 data-reveal class="mt-8 text-2xl font-bold text-primary sm:text-3xl">{copy.valuesTitle}</h2>
+      <ul role="list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {p.values.map((v, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <FeatureCard icon={v.icon} tone={v.tone} title={v.text[lang].title} text={v.text[lang].text} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-leaf-light py-8 sm:py-10">
+    <div data-reveal class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold text-leaf-dark sm:text-3xl">{copy.communityTitle}</h2>
+      <p class="mx-auto mt-2 max-w-2xl text-slate-700">{copy.communityText}</p>
+      <ul role="list" class="mt-4 flex flex-wrap justify-center gap-2">
+        {copy.fields.map((f) => <li class="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-leaf-dark shadow-sm">{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={copy.ctaTitle} text={copy.ctaText} primary={{ label: t('cta.join'), href: getLocalizedPath('/mitglied-werden', lang) }} secondary={{ label: t('cta.donate'), href: getLocalizedPath('/spenden', lang) }} />
+</Layout>

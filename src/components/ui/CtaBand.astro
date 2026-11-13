@@ -1,0 +1,32 @@
+---
+import { ChevronRight } from 'lucide-astro';
+
+interface Props {
+  title: string;
+  text?: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+}
+const { title, text, primary, secondary } = Astro.props;
+---
+
+<section class="py-8 sm:py-10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal class="flex flex-col gap-5 rounded-2xl bg-gradient-to-br from-primary to-primary-dark p-6 text-white shadow-md sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-xl font-bold sm:text-2xl">{title}</h2>
+        {text && <p class="mt-1.5 text-sm text-white/90 sm:text-base">{text}</p>}
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={primary.href} class="inline-flex items-center gap-1 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-primary-dark shadow-sm transition-colors hover:bg-accent-dark hover:text-white">
+          {primary.label}<ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        {secondary && (
+          <a href={secondary.href} class="inline-flex items-center gap-1 rounded-full border-2 border-white/80 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-primary">
+            {secondary.label}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

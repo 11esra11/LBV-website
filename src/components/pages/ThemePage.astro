@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../ui/PageHero.astro';
+import MediaSlot from '../ui/MediaSlot.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+import EventList from '../ui/EventList.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import { ChevronRight } from 'lucide-astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { themes, type ThemeKey } from '../../content/themes';
+import { common } from '../../content/common';
+
+interface Props { lang: Lang; theme: ThemeKey }
+const { lang, theme } = Astro.props;
+const t = useTranslations(lang);
+const c = common[lang];
+const th = themes[theme];
+const copy = th.copy[lang];
+
+const crumbs = [
+  { label: t('nav.home'), href: getLocalizedPath('/', lang) },
+  ...(th.platformSub ? [{ label: t('nav.platforms'), href: getLocalizedPath('/plattformen', lang) }] : []),
+  { label: copy.eyebrow },
+];
+const contact = `${getLocalizedPath('/kontakt', lang)}#formular`;
+const join = getLocalizedPath('/mitglied-werden', lang);
+const eventsAll = `${getLocalizedPath('/aktuelles', lang)}#veranstaltungen`;
+---
+
+<Layout lang={lang} title={copy.title} description={copy.intro}>
+  <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} tone={th.tone} crumbs={crumbs} crumbsLabel={c.crumbs} />
+
+  <section class="bg-white py-8 sm:py-10">
+    <div class="mx-auto grid max-w-7xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+      <div data-reveal class="space-y-3 text-base leading-relaxed text-slate-700">
+        {copy.body.map((p) => <p>{p}</p>)}
+      </div>
+      <div data-reveal style="--reveal-delay:120ms">
+        <MediaSlot src={th.hero} alt={copy.title} tone={th.tone} ratio="aspect-[16/10]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.offersTitle}</h2>
+      <ul role="list" class="mt-4 grid gap-3 sm:grid-cols-3">
+        {th.offers.map((o, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <FeatureCard icon={o.icon} tone={o.tone} title={o.text[lang].title} text={o.text[lang].text} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.galleryTitle}</h2>
+      <ul role="list" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {th.gallery.map((src, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`} class:list={[i === 2 && 'col-span-2 sm:col-span-1']}>
+            <MediaSlot src={src} alt={`${copy.eyebrow} ${i + 1}`} tone={th.tone} ratio="aspect-[4/3]" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="veranstaltungen" class="scroll-mt-24 bg-slate-50 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal class="flex items-end justify-between gap-3">
+        <h2 class="text-2xl font-bold text-primary sm:text-3xl">{copy.eventsTitle}</h2>
+        <a href={eventsAll} class="inline-flex items-center gap-0.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+          {c.allEvents}<ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+      <div class="mt-4"><EventList lang={lang} category={th.eventCategory} limit={4} /></div>
+    </div>
+  </section>
+
+  <CtaBand title={copy.ctaTitle} text={copy.ctaText} primary={{ label: c.contactUs, href: contact }} secondary={{ label: t('cta.join'), href: join }} />
+</Layout>

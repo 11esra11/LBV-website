@@ -28,8 +28,8 @@ type NavItem =
 
 const platformChildren: Child[] = [
   { label: t('platforms.kids.title'), href: getLocalizedPath('/plattformen/kinderplattform', lang), active: isActive('/plattformen/kinderplattform'), dot: 'bg-accent' },
-  { label: t('platforms.youth.title'), href: getLocalizedPath('/plattformen/jugendplattform', lang), active: isActive('/plattformen/jugendplattform'), dot: 'bg-primary' },
-  { label: t('cat.women'), href: getLocalizedPath('/plattformen/frauenplattform', lang), active: isActive('/plattformen/frauenplattform'), dot: 'bg-leaf' },
+  { label: t('platforms.youth.title'), href: getLocalizedPath('/plattformen/jugendplattform', lang), active: isActive('/plattformen/jugendplattform'), dot: 'bg-leaf' },
+  { label: t('cat.women'), href: getLocalizedPath('/plattformen/frauenplattform', lang), active: isActive('/plattformen/frauenplattform'), dot: 'bg-primary' },
 ];
 
 const link = (key: Parameters<typeof t>[0], path: string): NavItem => ({

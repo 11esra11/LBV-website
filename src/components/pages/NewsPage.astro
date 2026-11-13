@@ -1,0 +1,69 @@
+---
+import { Calendar, ChevronRight } from 'lucide-astro';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../ui/PageHero.astro';
+import MediaSlot from '../ui/MediaSlot.astro';
+import EventList from '../ui/EventList.astro';
+import { tones } from '../ui/theme';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { newsPage as p } from '../../content/news';
+import { common } from '../../content/common';
+import { dateParts } from '../../utils/format';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = common[lang];
+const copy = p.copy[lang];
+const contact = getLocalizedPath('/kontakt', lang);
+const crumbs = [{ label: t('nav.home'), href: getLocalizedPath('/', lang) }, { label: copy.title }];
+const items = [...p.items].sort((a, b) => b.iso.localeCompare(a.iso));
+---
+
+<Layout lang={lang} title={copy.title} description={copy.intro}>
+  <PageHero eyebrow={copy.title} title={copy.title} intro={copy.intro} crumbs={crumbs} crumbsLabel={c.crumbs} />
+
+  <section class="bg-white py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.newsTitle}</h2>
+      <ul role="list" class="mt-4 grid gap-4 lg:grid-cols-3">
+        {items.map((n, i) => {
+          const x = n.text[lang];
+          return (
+            <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <article id={n.id} class="flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <MediaSlot src={n.image} alt="" tone={n.tone} icon={n.icon} ratio="aspect-[16/9]" class="rounded-b-none" />
+                <div class="flex flex-1 flex-col p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class:list={['rounded-full px-2.5 py-0.5 text-[11px] font-bold', tones[n.tone].soft]}>{x.cat}</span>
+                    <time datetime={n.iso} class="inline-flex items-center gap-1 text-xs text-slate-500">
+                      <Calendar class="h-3.5 w-3.5" aria-hidden="true" />{dateParts(n.iso, lang).long}
+                    </time>
+                  </div>
+                  <h3 class="mt-2 text-lg font-bold text-slate-900">{x.title}</h3>
+                  <p class="mt-1 flex-1 text-sm leading-relaxed text-slate-600">{x.text}</p>
+                  <a href={`${contact}?betreff=${encodeURIComponent(x.title)}#formular`} class="mt-3 inline-flex items-center gap-0.5 text-sm font-semibold text-primary hover:text-accent-dark">
+                    {c.ask}<ChevronRight class="h-4 w-4" aria-hidden="true" /><span class="sr-only">: {x.title}</span>
+                  </a>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section id="veranstaltungen" class="scroll-mt-24 bg-slate-50 py-8 sm:py-10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 data-reveal class="text-2xl font-bold text-primary sm:text-3xl">{copy.calendarTitle}</h2>
+      <div class="mt-4"><EventList lang={lang} /></div>
+
+      <details class="mt-8 rounded-xl border border-slate-200 bg-white p-4">
+        <summary class="cursor-pointer text-base font-semibold text-primary">{copy.archiveTitle}</summary>
+        <div class="mt-4"><EventList lang={lang} mode="past" /></div>
+      </details>
+    </div>
+  </section>
+</Layout>
