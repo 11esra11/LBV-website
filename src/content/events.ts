@@ -61,15 +61,15 @@ export const events: AppEvent[] = [
     },
   },
   {
-    id: 'ney-saz-vorspiel',
+    id: 'musik-kurse',
     iso: '2026-12-19',
     time: '17:00',
-    location: 'Vereinsräume Darmstadt',
+    location: 'Schleiermacherstraße 20a, 64283 Darmstadt',
     category: 'culture',
     text: {
-      de: { title: 'Ney & Saz Vorspiel', desc: 'Die Kursteilnehmenden präsentieren ihr Können.' },
-      tr: { title: 'Ney & Saz Dinletisi', desc: 'Kursiyerler çalışmalarını sunuyor.' },
-      en: { title: 'Ney & Saz recital', desc: 'Course participants present their playing.' },
+      de: { title: 'Musik-Kurse: Geige, Gitarre & Ney', desc: 'Geige (7–10 J.), Gitarre & Ney für Anfänger (80 € pro Kurs). Info & Anmeldung (WhatsApp): +49 152 13019632.' },
+      tr: { title: 'Müzik Kursları: Keman, Gitar & Ney', desc: 'Çocuklar için Keman (7–10 yaş), yeni başlayanlar için Gitar & Ney (kurs başına 80 €). Kayıt (WhatsApp): +49 152 13019632.' },
+      en: { title: 'Music Courses: Violin, Guitar & Ney', desc: 'Violin (ages 7–10), Guitar & Ney for beginners (€80 per course). Info & registration (WhatsApp): +49 152 13019632.' },
     },
   },
   {

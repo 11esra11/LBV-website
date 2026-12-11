@@ -25,7 +25,7 @@ const tones: Record<Tone, { chip: string; fallback: string }> = {
 const spotlightSrc = '/images-start/fokus.jpg'; //spotlight kismi icin resim
 const hasSpotlight = publicFileExists(spotlightSrc);
 
-// ➜ Neue Meldung: Eintrag ergänzen + in ui.ts news.N.category / title / desc (3 Sprachen)
+// main menu -> news: 3 images
 const source: {
   n: number;
   iso: string;
@@ -35,7 +35,7 @@ const source: {
   icon: typeof Music;
 }[] = [
   { n: 1, iso: '2026-11-06', slug: 'fokus-lernzentrum', image: '/images-start/fokus.jpg', tone: 'primary', icon: GraduationCap },
-  { n: 2, iso: '2026-11-03', slug: 'ney-saz-unterricht', image: '/images-start/saz-ney.jpg', tone: 'accent', icon: Music },
+  { n: 2, iso: '2026-11-03', slug: 'musik-kurse', image: '/images-start/musik-kurse.jpg', tone: 'accent', icon: Music },
   { n: 3, iso: '2026-10-28', slug: 'philosophy-chillout', image: '/images-start/philosophy-chillout.jpg', tone: 'leaf', icon: Users },
 ];
 

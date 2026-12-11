@@ -74,9 +74,9 @@ const de = {
   'news.1.desc':
     'Unser neues Lernzentrum öffnet seine Türen: Nachhilfe und Lernbegleitung für Schülerinnen und Schüler in angenehmer Lernatmosphäre. Informationen zu Angeboten und Anmeldung erhalten Sie direkt bei uns.',
   'news.2.category': 'Musik & Kultur',
-  'news.2.title': 'Neue Kurse: Ney & Saz Unterricht',
+  'news.2.title': 'Neue Musik-Kurse: Geige, Gitarre & Ney',
   'news.2.desc':
-    'Wir starten neue Instrumentalkurse für Ney und Saz. Für Anmeldung, Termine und Fragen sprechen Sie uns gerne an.',
+    'Neue Musik-Kurse in Darmstadt (Schleiermacherstr. 20a): Geige für Kinder (7–10 Jahre), Gitarre & Ney für Anfänger jeden Alters (80 € pro Kurs). Info & Anmeldung (WhatsApp): +49 152 13019632.',
   'news.3.category': 'Jugendplattform',
   'news.3.title': 'Philosophy Chillout: DIY-Lesezeichen & Büchertausch',
   'news.3.desc':
@@ -246,9 +246,9 @@ const tr: Dict = {
   'news.1.desc':
     'Yeni eğitim merkezimiz kapılarını açıyor: Öğrencilere keyifli bir öğrenme ortamında ders desteği ve rehberlik sunuyoruz. Faaliyetler ve başvuru hakkında bilgiyi doğrudan bizden alabilirsiniz.',
   'news.2.category': 'Müzik & Kültür',
-  'news.2.title': 'Yeni Kurslar: Ney & Saz Dersleri',
+  'news.2.title': 'Yeni Müzik Kursları: Keman, Gitar & Ney',
   'news.2.desc':
-    'Ney ve saz için yeni enstrüman kurslarımız başlıyor. Başvuru, tarihler ve sorularınız için bizimle iletişime geçebilirsiniz.',
+    'Darmstadt’ta (Schleiermacherstr. 20a) yeni müzik kursları: Çocuklar için Keman (7–10 yaş), her yaştan yeni başlayanlar için Gitar & Ney (kurs başına 80 €). Bilgi & kayıt (WhatsApp): +49 152 13019632.',
   'news.3.category': 'Gençlik Platformu',
   'news.3.title': 'Philosophy Chillout: DIY Kitap Ayracı & Kitap Takası',
   'news.3.desc':
@@ -414,9 +414,9 @@ const en: Dict = {
   'news.1.desc':
     'Our new learning center opens its doors: Offering tutoring and academic support for students in a pleasant learning environment. Contact us for course details and registration.',
   'news.2.category': 'Music & Culture',
-  'news.2.title': 'New Courses: Ney & Saz Lessons',
+  'news.2.title': 'New Music Courses: Violin, Guitar & Ney',
   'news.2.desc':
-    'We are starting new instrumental courses for Ney and Saz. Feel free to contact us for registration, schedules, and questions.',
+    'New music courses in Darmstadt (Schleiermacherstr. 20a): Violin for children (ages 7–10), Guitar & Ney for beginners of all ages (€80 per course). Info & registration (WhatsApp): +49 152 13019632.',
   'news.3.category': 'Youth Platform',
   'news.3.title': 'Philosophy Chillout: DIY Bookmarks & Book Swap',
   'news.3.desc':

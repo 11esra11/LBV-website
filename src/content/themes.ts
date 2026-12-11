@@ -8,7 +8,7 @@ export interface ThemeContent {
   platformSub: boolean; // true → Breadcrumb über "Plattformen"
   hero: string;
   gallery: string[];
-  offers: { icon: IconName; tone: Tone; text: L<{ title: string; text: string }> }[];
+  offers: { icon: IconName; tone: Tone; image?: string; text: L<{ title: string; text: string }> }[];
   copy: L<{
     eyebrow: string; title: string; intro: string; body: string[];
     offersTitle: string; galleryTitle: string; eventsTitle: string; ctaTitle: string; ctaText: string;
@@ -29,20 +29,46 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     eventCategory: 'dialog',
     platformSub: false,
     hero: '/pages/dialog-hero.jpg',
-    gallery: ['/pages/dialog-1.jpg', '/pages/dialog-2.jpg', '/pages/dialog-3.jpg'],
+    // if you don't want a placeholder remove images from here (holds up to 6 images)
+    gallery: [
+      '/pages/dialog-1.jpg',
+      '/pages/dialog-2.jpg',
+      '/pages/dialog-3.jpg',
+      '/pages/dialog-4.jpg',
+      '/pages/dialog-5.jpg',
+      '/pages/dialog-6.jpg',
+    ],
     offers: [
-      { icon: 'globe', tone: 'primary', text: {
-        de: { title: 'Interkulturelle Begegnungen', text: 'Offene Treffen, Gesprächsabende und gemeinsames Essen, etwa beim Iftar, laden zum Kennenlernen ein.' },
-        tr: { title: 'Kültürlerarası buluşmalar', text: 'Açık buluşmalar, sohbet akşamları ve iftar gibi ortak yemekler tanışmaya davet eder.' },
-        en: { title: 'Intercultural encounters', text: 'Open meet-ups, conversation evenings and shared meals such as iftar invite people to get to know each other.' } } },
-      { icon: 'bulb', tone: 'accent', text: {
-        de: { title: 'Seminare & Vorträge', text: 'Vorträge und Seminare zu Gesellschaft, Bildung und Zusammenleben, mit Raum für Fragen und Austausch.' },
-        tr: { title: 'Seminer & konferanslar', text: 'Toplum, eğitim ve birlikte yaşam üzerine sunumlar ve seminerler; soru ve paylaşım için alan bırakır.' },
-        en: { title: 'Seminars & talks', text: 'Talks and seminars on society, education and living together, with room for questions and exchange.' } } },
-      { icon: 'handshake', tone: 'leaf', text: {
-        de: { title: 'Projekte für das Miteinander', text: 'Gemeinsame Aktionen mit Nachbarschaft, Schulen und Partnern stärken den Zusammenhalt vor Ort.' },
-        tr: { title: 'Birlikteliği güçlendiren projeler', text: 'Mahalle, okullar ve ortaklarla yapılan ortak etkinlikler yerel dayanışmayı güçlendirir.' },
-        en: { title: 'Projects for togetherness', text: 'Joint activities with neighbours, schools and partners strengthen cohesion locally.' } } },
+      {
+        icon: 'globe',
+        tone: 'primary',
+        image: '/pages/dialog-offer-1.jpg',
+        text: {
+          de: { title: 'Interkulturelle Begegnungen', text: 'Offene Treffen, Gesprächsabende und gemeinsames Essen, etwa beim Iftar, laden zum Kennenlernen ein.' },
+          tr: { title: 'Kültürlerarası buluşmalar', text: 'Açık buluşmalar, sohbet akşamları ve iftar gibi ortak yemekler tanışmaya davet eder.' },
+          en: { title: 'Intercultural encounters', text: 'Open meet-ups, conversation evenings and shared meals such as iftar invite people to get to know each other.' },
+        },
+      },
+      {
+        icon: 'bulb',
+        tone: 'accent',
+        image: '/pages/dialog-offer-2.jpg',
+        text: {
+          de: { title: 'Seminare & Vorträge', text: 'Vorträge und Seminare zu Gesellschaft, Bildung und Zusammenleben, mit Raum für Fragen und Austausch.' },
+          tr: { title: 'Seminer & konferanslar', text: 'Toplum, eğitim ve birlikte yaşam üzerine sunumlar ve seminerler; soru ve paylaşım için alan bırakır.' },
+          en: { title: 'Seminars & talks', text: 'Talks and seminars on society, education and living together, with room for questions and exchange.' },
+        },
+      },
+      {
+        icon: 'handshake',
+        tone: 'leaf',
+        image: '/pages/dialog-offer-3.jpg',
+        text: {
+          de: { title: 'Projekte für das Miteinander', text: 'Gemeinsame Aktionen mit Nachbarschaft, Schulen und Partnern stärken den Zusammenhalt vor Ort.' },
+          tr: { title: 'Birlikteliği güçlendiren projeler', text: 'Mahalle, okullar ve ortaklarla yapılan ortak etkinlikler yerel dayanışmayı güçlendirir.' },
+          en: { title: 'Projects for togetherness', text: 'Joint activities with neighbours, schools and partners strengthen cohesion locally.' },
+        },
+      },
     ],
     copy: {
       de: {
@@ -84,17 +110,27 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     eventCategory: 'kids',
     platformSub: true,
     hero: '/pages/kids-hero.jpg',
+    // holds up to 6 images
     gallery: ['/pages/kids-1.jpg', '/pages/kids-2.jpg', '/pages/kids-3.jpg'],
     offers: [
-      { icon: 'palette', tone: 'accent', text: {
+      { icon: 'palette', 
+        tone: 'accent', 
+        image: '/pages/kids-offer-1.jpg',
+        text: {
         de: { title: 'Kreativ-Workshops', text: 'Basteln, Malen und Gestalten fördern Fantasie und Feinmotorik.' },
         tr: { title: 'Yaratıcı atölyeler', text: 'El işi, resim ve tasarım hayal gücünü ve ince motor becerilerini geliştirir.' },
         en: { title: 'Creative workshops', text: 'Crafting, painting and making encourage imagination and fine motor skills.' } } },
-      { icon: 'puzzle', tone: 'primary', text: {
+      { icon: 'puzzle', 
+        tone: 'primary', 
+        image: '/pages/kids-offer-2.jpg',
+        text: {
         de: { title: 'Spielen & Lernen', text: 'Spiele rund um Sprache, Zahlen und Natur machen Lernen zum Erlebnis.' },
         tr: { title: 'Oyun & öğrenme', text: 'Dil, sayılar ve doğa etrafındaki oyunlar öğrenmeyi bir deneyime dönüştürür.' },
         en: { title: 'Play & learn', text: 'Games around language, numbers and nature turn learning into an experience.' } } },
-      { icon: 'book', tone: 'leaf', text: {
+      { icon: 'book', 
+        tone: 'leaf', 
+        image: '/pages/kids-offer-3.jpg',
+        text: {
         de: { title: 'Vorlesen & Entdecken', text: 'Geschichten, Lieder und kleine Entdeckungsreisen wecken Neugier.' },
         tr: { title: 'Masal & keşif', text: 'Hikâyeler, şarkılar ve küçük keşif gezileri merakı uyandırır.' },
         en: { title: 'Stories & discovery', text: 'Stories, songs and small discovery trips spark curiosity.' } } },
@@ -139,17 +175,27 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     eventCategory: 'youth',
     platformSub: true,
     hero: '/pages/youth-hero.jpg',
+    // holds up to 6 images
     gallery: ['/pages/youth-1.jpg', '/pages/youth-2.jpg', '/pages/youth-3.jpg'],
     offers: [
-      { icon: 'users', tone: 'leaf', text: {
+      { icon: 'users', 
+        tone: 'leaf', 
+        image: '/pages/youth-offer-1.jpg',
+        text: {
         de: { title: 'Gruppen & Treffen', text: 'Regelmäßige Gruppen für Jugendliche und Studierende, in denen Freundschaften und Ideen entstehen.' },
         tr: { title: 'Gruplar & buluşmalar', text: 'Gençler ve üniversite öğrencileri için düzenli gruplar; dostluklar ve fikirler burada doğar.' },
         en: { title: 'Groups & meet-ups', text: 'Regular groups for young people and students where friendships and ideas grow.' } } },
-      { icon: 'briefcase', tone: 'primary', text: {
+      { icon: 'briefcase', 
+        tone: 'primary', 
+        image: '/pages/youth-offer-2.jpg',
+        text: {
         de: { title: 'Karriere & Peer-Treffen', text: 'Bewerbungstraining und Austausch mit Gleichaltrigen und Erfahrenen erleichtern den Einstieg in Studium und Beruf.' },
         tr: { title: 'Kariyer & akran buluşmaları', text: 'Başvuru eğitimi ile yaşıtlar ve deneyimlilerle paylaşım, üniversite ve meslek hayatına girişi kolaylaştırır.' },
         en: { title: 'Career & peer meet-ups', text: 'Application training and exchange with peers and experienced people ease the start into study and work.' } } },
-      { icon: 'film', tone: 'accent', text: {
+      { icon: 'film', 
+        tone: 'accent', 
+        image: '/pages/youth-offer-3.jpg',
+        text: {
         de: { title: 'Soziale Aktivitäten', text: 'Picknicks, Filmabende und Buchclubs sorgen für Gemeinschaft abseits von Uni und Schule.' },
         tr: { title: 'Sosyal etkinlikler', text: 'Piknikler, film geceleri ve kitap kulüpleri üniversite ve okul dışında topluluk duygusu yaratır.' },
         en: { title: 'Social activities', text: 'Picnics, movie nights and book clubs create community beyond university and school.' } } },

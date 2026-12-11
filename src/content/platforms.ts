@@ -14,16 +14,16 @@ export const platformsPage = {
     { key: 'women', slug: 'frauenplattform', icon: 'women', tone: 'primary' },
   ] as { key: 'kids' | 'youth' | 'women'; slug: string; icon: IconName; tone: Tone }[],
 
-  // id'ler ana sayfadaki CategoryStrip anchor'larıyla aynı
+  // ids match the CategoryStrip anchors on the home page
   areas: [
     { id: 'bildung-lernen', icon: 'book', tone: 'primary', text: {
       de: { title: 'Bildung & Lernen', text: 'Nachhilfe, Lernbegleitung und Bildungsangebote für alle Altersgruppen.' },
       tr: { title: 'Eğitim & Öğrenme', text: 'Her yaş grubu için ders desteği, öğrenme eşliği ve eğitim faaliyetleri.' },
       en: { title: 'Education & Learning', text: 'Tutoring, learning support and educational programs for all ages.' } } },
     { id: 'kultur-musik', icon: 'music', tone: 'accent', text: {
-      de: { title: 'Kultur & Musik', text: 'Instrumentalkurse wie Ney und Saz, Konzerte und kulturelle Abende.' },
-      tr: { title: 'Kültür & Müzik', text: 'Ney ve saz gibi enstrüman kursları, konserler ve kültür geceleri.' },
-      en: { title: 'Culture & Music', text: 'Instrument courses such as ney and saz, concerts and cultural evenings.' } } },
+      de: { title: 'Kultur & Musik', text: 'Instrumentalkurse für Geige, Gitarre und Ney, Konzerte und kulturelle Abende.' },
+      tr: { title: 'Kültür & Müzik', text: 'Keman, gitar ve ney enstrüman kursları, konserler ve kültür geceleri.' },
+      en: { title: 'Culture & Music', text: 'Instrument courses for violin, guitar and ney, concerts and cultural evenings.' } } },
     { id: 'jugend-engagement', icon: 'users', tone: 'leaf', text: {
       de: { title: 'Jugend & Engagement', text: 'Raum für Jugendliche, eigene Ideen und ehrenamtliches Engagement.' },
       tr: { title: 'Gençlik & Gönüllülük', text: 'Gençler, kendi fikirleri ve gönüllü katkı için bir alan.' },

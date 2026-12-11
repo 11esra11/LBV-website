@@ -8,16 +8,16 @@ export const newsPage = {
     en: { title: 'News', intro: 'News, announcements and dates from our association.', newsTitle: 'Announcements', calendarTitle: 'Event calendar', archiveTitle: 'Archive of past events' },
   } as L<{ title: string; intro: string; newsTitle: string; calendarTitle: string; archiveTitle: string }>,
 
-  // id'ler ana sayfadaki haber anchor'larıyla aynı
+  // ids match the news anchors on the home page
   items: [
     { id: 'fokus-lernzentrum', iso: '2026-11-06', tone: 'primary', icon: 'cap', image: '/news/lernzentrum.jpg', text: {
       de: { cat: 'Lernzentrum', title: 'Eröffnung des Fokus Lernzentrums', text: 'Unser neues Lernzentrum öffnet seine Türen: Nachhilfe und Lernbegleitung für Schülerinnen und Schüler. Informationen zu Angeboten und Anmeldung erhalten Sie direkt bei uns.' },
       tr: { cat: 'Öğrenme Merkezi', title: 'Fokus Öğrenme Merkezi açılıyor', text: 'Yeni öğrenme merkezimiz kapılarını açıyor: öğrencilere ders desteği ve öğrenme eşliği. Faaliyetler ve başvuru hakkında bilgiyi doğrudan bizden alabilirsiniz.' },
-      en: { cat: 'Learning Center', title: 'Opening of the Fokus Learning Center', text: 'Our new learning center is opening its doors: tutoring and learning support for students. Get information about programs and registration directly from us.' } } },
-    { id: 'ney-saz-unterricht', iso: '2026-11-03', tone: 'accent', icon: 'music', image: '/news/ney-saz.jpg', text: {
-      de: { cat: 'Musik & Kultur', title: 'Neue Kurse: Ney & Saz Unterricht', text: 'Wir starten neue Instrumentalkurse für Ney und Saz. Für Anmeldung, Termine und Fragen sprechen Sie uns gerne an.' },
-      tr: { cat: 'Müzik & Kültür', title: 'Yeni Kurslar: Ney & Saz Dersleri', text: 'Ney ve saz için yeni enstrüman kurslarımız başlıyor. Başvuru, tarihler ve sorularınız için bizimle iletişime geçebilirsiniz.' },
-      en: { cat: 'Music & Culture', title: 'New courses: Ney & Saz lessons', text: 'We are starting new instrument courses for the ney and the saz. Get in touch for registration, schedules and questions.' } } },
+      en: { title: 'Opening of the Fokus Learning Center', cat: 'Learning Center', text: 'Our new learning center is opening its doors: tutoring and learning support for students. Get information about programs and registration directly from us.' } } },
+    { id: 'musik-kurse', iso: '2026-11-03', tone: 'accent', icon: 'music', image: '/news/musik-kurse.jpg', text: {
+      de: { cat: 'Musik & Kultur', title: 'Neue Musik-Kurse: Geige, Gitarre & Ney', text: 'Unsere neuen Musik-Kurse in Darmstadt (Schleiermacherstr. 20a) starten: Geige für Kinder (7–10 Jahre) sowie Gitarre und Ney für Anfänger jeden Alters (80 € pro Kurs). Info & Anmeldung via WhatsApp: +49 152 13019632.' },
+      tr: { cat: 'Müzik & Kültür', title: 'Yeni Müzik Kursları: Keman, Gitar & Ney', text: 'Darmstadt’ta (Schleiermacherstr. 20a) yeni müzik kurslarımız başlıyor: 7–10 yaş çocuklar için Keman ile her yaştan yeni başlayanlar için Gitar ve Ney (kurs başına 80 €). Bilgi ve kayıt (WhatsApp): +49 152 13019632.' },
+      en: { cat: 'Music & Culture', title: 'New Music Courses: Violin, Guitar & Ney', text: 'Our new music courses in Darmstadt (Schleiermacherstr. 20a) are starting: Violin for children (ages 7–10), plus Guitar and Ney for beginners of all ages (€80 per course). Info & registration via WhatsApp: +49 152 13019632.' } } },
     { id: 'frauenplattform', iso: '2026-10-28', tone: 'leaf', icon: 'women', image: '/news/frauenplattform.jpg', text: {
       de: { cat: 'Frauenplattform', title: 'Frauenplattform: Offener Treff im Lesecafé', text: 'Austausch, Gespräche und gemeinsame Aktivitäten in entspannter Atmosphäre. Alle interessierten Frauen sind herzlich willkommen.' },
       tr: { cat: 'Kadın Platformu', title: 'Kadın Platformu: Okuma Kafe’de açık buluşma', text: 'Rahat bir ortamda sohbet, paylaşım ve ortak etkinlikler. İlgilenen tüm kadınlar davetlidir.' },
