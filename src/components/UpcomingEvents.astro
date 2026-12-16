@@ -1,7 +1,10 @@
 ---
 import { Clock, MapPin, ChevronRight } from 'lucide-astro';
-import type { Lang, UIKey } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { events as allEvents } from '../content/events';
+import { common } from '../content/common';
+import { dateParts, todayIso } from '../utils/format';
 
 interface Props {
   lang?: Lang;
@@ -9,36 +12,25 @@ interface Props {
 
 const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const c = common[lang];
 const allHref = `${getLocalizedPath('/aktuelles', lang)}#veranstaltungen`;
+const contactHref = getLocalizedPath('/kontakt', lang);
 
-const locales = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB' } as const;
-const loc = locales[lang];
+const today = todayIso();
 
-const source: { n: number; iso: string; time: string; location: string }[] = [
-  { n: 2, iso: '2026-11-21', time: '18:00', location: 'Darmstadt' },
-  { n: 3, iso: '2026-12-12', time: '19:00', location: 'Luisen Bildungsverein' },
-  { n: 4, iso: '2027-01-18', time: '17:00', location: 'Darmstadt' },
-  { n: 1, iso: '2027-02-20', time: '18:00', location: 'Vereinsräume Darmstadt' },
-];
-
-const today = new Date().toISOString().slice(0, 10);
-const part = (d: Date, o: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...o }).format(d).replace('.', '');
-
-const events = source
+const events = allEvents
   .filter((e) => e.iso >= today)
   .sort((a, b) => a.iso.localeCompare(b.iso))
   .slice(0, 3)
   .map((e) => {
-    const d = new Date(`${e.iso}T12:00:00Z`);
+    const title = e.text[lang].title;
     return {
       iso: e.iso,
-      weekday: part(d, { weekday: 'short' }).toLocaleUpperCase(loc),
-      day: part(d, { day: 'numeric' }),
-      month: part(d, { month: 'short' }),
-      time: e.time,
+      ...dateParts(e.iso, lang),
+      time: `${e.time}${c.clock ? ' ' + c.clock : ''}`,
       location: e.location,
-      title: t(`events.${e.n}.title` as UIKey),
+      title,
+      href: `${contactHref}?betreff=${encodeURIComponent(title)}#formular`,
     };
   });
 ---
@@ -66,12 +58,14 @@ const events = source
         <ul role="list" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 gap-6 md:gap-0">
           {events.map((e, i) => (
             <li data-reveal style={`--reveal-delay:${i * 70}ms`} class="md:px-6 first:md:pl-0 last:md:pr-0">
-              <article class="flex items-start gap-4">
-                
+              <a
+                href={e.href}
+                class="group flex items-start gap-4 rounded-xl p-1 -m-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
                 <!-- Sol Taraf: Belirginleştirilmiş Beyaz Kart/Gölge Çerçeveli Tarih Kutusu -->
                 <time
                   datetime={e.iso}
-                  class="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-white border-2 border-leaf/25 py-3 text-center leading-tight shadow-md transition-all duration-300 hover:border-leaf hover:shadow-lg"
+                  class="flex w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-white border-2 border-leaf/25 py-3 text-center leading-tight shadow-md transition-all duration-300 group-hover:border-leaf group-hover:shadow-lg"
                 >
                   <span class="text-xs font-black uppercase tracking-wider text-accent-dark">{e.weekday}</span>
                   <span class="my-0.5 text-xl font-extrabold text-primary leading-none">{e.day}</span>
@@ -80,7 +74,7 @@ const events = source
 
                 <!-- Sağ Taraf: Başlık, Saat ve Konum -->
                 <div class="min-w-0 flex-1 space-y-2">
-                  <h3 class="text-base font-bold leading-snug text-slate-900 hover:text-primary transition-colors">
+                  <h3 class="text-base font-bold leading-snug text-slate-900 transition-colors group-hover:text-primary group-hover:underline underline-offset-4">
                     {e.title}
                   </h3>
 
@@ -88,7 +82,7 @@ const events = source
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-slate-600 pt-1">
                     <span class="inline-flex items-center gap-1.5">
                       <Clock class="h-4 w-4 text-leaf" aria-hidden="true" />
-                      {e.time} Uhr
+                      {e.time}
                     </span>
                     <span class="inline-flex items-center gap-1.5">
                       <MapPin class="h-4 w-4 text-leaf" aria-hidden="true" />
@@ -96,8 +90,7 @@ const events = source
                     </span>
                   </div>
                 </div>
-
-              </article>
+              </a>
             </li>
           ))}
         </ul>

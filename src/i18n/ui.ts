@@ -77,10 +77,11 @@ const de = {
   'news.2.title': 'Neue Musik-Kurse: Geige, Gitarre & Ney',
   'news.2.desc':
     'Neue Musik-Kurse in Darmstadt (Schleiermacherstr. 20a): Geige für Kinder (7–10 Jahre), Gitarre & Ney für Anfänger jeden Alters (80 € pro Kurs). Info & Anmeldung (WhatsApp): +49 152 13019632.',
-  'news.3.category': 'Jugendplattform',
-  'news.3.title': 'Philosophy Chillout: DIY-Lesezeichen & Büchertausch',
+  'news.3.category': 'Bildung & Lernen',
+  'news.3.title': 'LEGO-Robotik-Workshop für Lehrkräfte & Kinder',
   'news.3.desc':
-    'Ein entspannter Abend für Studentinnen & Mädels mit Kurzfilm, Kreativität, Büchern, Kaffee und guten Gesprächen.',
+    'Mit LEGO® Spike Prime entstehen lebendige Robotik-Projekte – vom Praxis-Workshop für Lehrkräfte bis hin zu neuen Kursen für Kinder und Jugendliche.',
+
   'spotlight.label': 'Unser Spotlight',
   'spotlight.title': 'Fokus Lernzentrum',
   'spotlight.text':
@@ -249,10 +250,11 @@ const tr: Dict = {
   'news.2.title': 'Yeni Müzik Kursları: Keman, Gitar & Ney',
   'news.2.desc':
     'Darmstadt’ta (Schleiermacherstr. 20a) yeni müzik kursları: Çocuklar için Keman (7–10 yaş), her yaştan yeni başlayanlar için Gitar & Ney (kurs başına 80 €). Bilgi & kayıt (WhatsApp): +49 152 13019632.',
-  'news.3.category': 'Gençlik Platformu',
-  'news.3.title': 'Philosophy Chillout: DIY Kitap Ayracı & Kitap Takası',
+  'news.3.category': 'Eğitim & Öğrenme',
+  'news.3.title': 'LEGO-Robotik Atölyesi: Öğretmenler ve Çocuklar İçin',
   'news.3.desc':
-    'Kız öğrencilerine özel samimi bir akşam: Kısa film gösterimi, el yapımı kitap ayracı atölyesi, çay/kahve eşliğinde kitap takası ve sohbet.',
+    'LEGO® Spike Prime ile canlı robotik projeleri hayata geçiyor: Öğretmenlere yönelik uygulamalı atölyenin ardından çocuklar ve gençler için yeni kurslar başlıyor.',
+
   'spotlight.label': 'Öne Çıkan',
   'spotlight.title': 'Fokus Eğitim Merkezi',
   'spotlight.text':
@@ -417,10 +419,11 @@ const en: Dict = {
   'news.2.title': 'New Music Courses: Violin, Guitar & Ney',
   'news.2.desc':
     'New music courses in Darmstadt (Schleiermacherstr. 20a): Violin for children (ages 7–10), Guitar & Ney for beginners of all ages (€80 per course). Info & registration (WhatsApp): +49 152 13019632.',
-  'news.3.category': 'Youth Platform',
-  'news.3.title': 'Philosophy Chillout: DIY Bookmarks & Book Swap',
+  'news.3.category': 'Education & Learning',
+  'news.3.title': 'LEGO Robotics Workshop for Teachers & Kids',
   'news.3.desc':
-    'A cozy evening for female students & girls: Short film screening, DIY bookmark crafting, book swap, tea/coffee, and warm conversations.',
+    'Bringing robotics to life with LEGO® Spike Prime: Following our hands-on workshop for educators, new robotics courses for children and youth are on the way.',
+
   'spotlight.label': 'Spotlight',
   'spotlight.title': 'Fokus Learning Center',
   'spotlight.text':

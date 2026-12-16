@@ -102,7 +102,6 @@ const ogLocale = { de: 'de_DE', tr: 'tr_TR', en: 'en_US' }[lang];
 
       // ---------- Lenis smooth scroll ----------
       if (!reduceMotion) {
-        // anchors: #plattformen gibi linkleri de yumuşak kaydırır; -80 = sticky header payı
         const lenis = new Lenis({ duration: 1.1, anchors: { offset: -80 } });
         const raf = (time: number) => {
           lenis.raf(time);

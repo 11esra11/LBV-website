@@ -25,9 +25,9 @@ export const platformsPage = {
       tr: { title: 'Kültür & Müzik', text: 'Keman, gitar ve ney enstrüman kursları, konserler ve kültür geceleri.' },
       en: { title: 'Culture & Music', text: 'Instrument courses for violin, guitar and ney, concerts and cultural evenings.' } } },
     { id: 'jugend-engagement', icon: 'users', tone: 'leaf', text: {
-      de: { title: 'Jugend & Engagement', text: 'Raum für Jugendliche, eigene Ideen und ehrenamtliches Engagement.' },
-      tr: { title: 'Gençlik & Gönüllülük', text: 'Gençler, kendi fikirleri ve gönüllü katkı için bir alan.' },
-      en: { title: 'Youth & Engagement', text: 'Space for young people, their own ideas and volunteering.' } } },
+      de: { title: 'Jugend & Engagement', text: 'Kreative Workshops, gemeinsame Ausflüge, Spiel- und Kulturabende für Jugendliche und junge Erwachsene.' },
+      tr: { title: 'Gençlik & Gönüllülük', text: 'Gençler için yaratıcı atölyeler, doğa gezileri, oyun ve kültür akşamları.' },
+      en: { title: 'Youth & Engagement', text: 'Creative workshops, outdoor trips, game and cultural evenings for young people.' } } },
     { id: 'integration-teilhabe', icon: 'handshake', tone: 'primary', text: {
       de: { title: 'Integration & Teilhabe', text: 'Orientierung, Austausch und Teilhabe für Neuankömmlinge und Alteingesessene.' },
       tr: { title: 'Entegrasyon & Katılım', text: 'Yeni gelenler ve eskiler için yönlendirme, paylaşım ve katılım.' },

@@ -111,7 +111,11 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     platformSub: true,
     hero: '/pages/kids-hero.jpg',
     // holds up to 6 images
-    gallery: ['/pages/kids-1.jpg', '/pages/kids-2.jpg', '/pages/kids-3.jpg'],
+    gallery: [
+      '/pages/kids-1.jpg', 
+      '/pages/kids-2.jpg', 
+      '/pages/kids-3.jpg'
+    ],
     offers: [
       { icon: 'palette', 
         tone: 'accent', 
@@ -169,70 +173,81 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     },
   },
 
-  /* ------------------------------ Jugend ------------------------------ */
+    /* ------------------------------ Jugend ------------------------------ */
   youth: {
     tone: 'leaf',
     eventCategory: 'youth',
     platformSub: true,
     hero: '/pages/youth-hero.jpg',
     // holds up to 6 images
-    gallery: ['/pages/youth-1.jpg', '/pages/youth-2.jpg', '/pages/youth-3.jpg'],
+    gallery: [
+      '/pages/youth-1.jpg', 
+      '/pages/youth-2.jpg', 
+      '/pages/youth-3.jpg',
+      '/pages/youth-4.jpg',
+      '/pages/youth-6.jpg',
+      '/pages/youth-5.jpg',
+      '/pages/youth-9.jpg',
+      '/pages/youth-8.jpg',
+      '/pages/youth-7.jpg',
+    ],
     offers: [
-      { icon: 'users', 
+      { icon: 'palette', 
         tone: 'leaf', 
         image: '/pages/youth-offer-1.jpg',
         text: {
-        de: { title: 'Gruppen & Treffen', text: 'Regelmäßige Gruppen für Jugendliche und Studierende, in denen Freundschaften und Ideen entstehen.' },
-        tr: { title: 'Gruplar & buluşmalar', text: 'Gençler ve üniversite öğrencileri için düzenli gruplar; dostluklar ve fikirler burada doğar.' },
-        en: { title: 'Groups & meet-ups', text: 'Regular groups for young people and students where friendships and ideas grow.' } } },
-      { icon: 'briefcase', 
-        tone: 'primary', 
+        de: { title: 'Kreative Workshops', text: 'Gemeinsames Gestalten und Basteln: von Kerzen-Workshops und Lesezeichen über Plätzchenverzieren bis hin zu Grußkarten.' },
+        tr: { title: 'Yaratıcı atölyeler', text: 'Mum yapımı ve kitap ayracı tasarımından kurabiye süslemeye ve özel gün kartlarına kadar birlikte üretmeye dayalı keyifli çalışmalar.' },
+        en: { title: 'Creative workshops', text: 'Hands-on crafting sessions: from candle-making workshops and bookmarks to cookie decorating and greeting cards.' } } },
+      { icon: 'sparkles', 
+        tone: 'accent', 
         image: '/pages/youth-offer-2.jpg',
         text: {
-        de: { title: 'Karriere & Peer-Treffen', text: 'Bewerbungstraining und Austausch mit Gleichaltrigen und Erfahrenen erleichtern den Einstieg in Studium und Beruf.' },
-        tr: { title: 'Kariyer & akran buluşmaları', text: 'Başvuru eğitimi ile yaşıtlar ve deneyimlilerle paylaşım, üniversite ve meslek hayatına girişi kolaylaştırır.' },
-        en: { title: 'Career & peer meet-ups', text: 'Application training and exchange with peers and experienced people ease the start into study and work.' } } },
-      { icon: 'film', 
-        tone: 'accent', 
+        de: { title: 'Gemeinschaft & Kulturabende', text: 'Gemütliche Iftar-Abende und saisonale Treffen wie unser Weihnachts-Event mit Punsch – in herzlicher, lebendiger Atmosphäre.' },
+        tr: { title: 'Kültür & dayanışma buluşmaları', text: 'Samimi iftar sofraları ve sıcak punsch eşliğinde kış/Noel buluşmaları gibi herkesin kaynaştığı canlı ve sıcak ortamlar.' },
+        en: { title: 'Community & cultural evenings', text: 'Warm Iftar dinners and seasonal get-togethers like our winter event with punch—full of lively energy and easygoing conversation.' } } },
+      { icon: 'music', 
+        tone: 'primary', 
         image: '/pages/youth-offer-3.jpg',
         text: {
-        de: { title: 'Soziale Aktivitäten', text: 'Picknicks, Filmabende und Buchclubs sorgen für Gemeinschaft abseits von Uni und Schule.' },
-        tr: { title: 'Sosyal etkinlikler', text: 'Piknikler, film geceleri ve kitap kulüpleri üniversite ve okul dışında topluluk duygusu yaratır.' },
-        en: { title: 'Social activities', text: 'Picnics, movie nights and book clubs create community beyond university and school.' } } },
+        de: { title: 'Freizeit, Musik & Girls’ Nights', text: 'Abwechslungsreiche Abende mit Gesellschaftsspielen, Musik, Gesang, Tanz und Henna-Malerei in entspannter Runde.' },
+        tr: { title: 'Eğlence, müzik & Girls’ Night', text: 'Kutu oyunları, müzik, şarkı, dans ve kına (henna) etkinlikleriyle dolu neşeli gençlik akşamları.' },
+        en: { title: 'Leisure, music & Girls’ Nights', text: 'Fun evenings featuring board games, music, singing, dancing and henna art in a relaxed setting.' } } },
     ],
     copy: {
       de: {
-        eyebrow: 'Jugendplattform', title: 'Gemeinsam wachsen, Zukunft gestalten',
-        intro: 'Gruppen, Karriere- und Peer-Treffen sowie soziale Aktivitäten für Jugendliche und Studierende.',
+        eyebrow: 'Jugendplattform', title: 'Gemeinsam erleben, kreativ gestalten',
+        intro: 'Kreative Workshops, gemeinsame Feste, Girls’ Nights und Picknicks für Jugendliche und junge Erwachsene.',
         body: [
-          'Die Jugend- und Studierendenplattform ist ein Ort, an dem junge Menschen sich austauschen, voneinander lernen und eigene Ideen verwirklichen.',
-          'Von Picknicks und Filmabenden über Buchclubs bis zum Bewerbungstraining: Wir begleiten den Weg in Studium und Beruf und fördern ehrenamtliches Engagement.',
+          'Unsere Jugendplattform ist ein offener, lebendiger Treffpunkt, an dem junge Menschen zusammenkommen, lachen, kreativ werden und neue Freundschaften knüpfen.',
+          'Ob Kerzen- und Bastel-Workshops, gemütliche Iftar- und Weihnachtsabende mit Punsch, spielerische Girls’ Nights mit Musik und Henna oder Picknicks im Freien: Bei uns steht das Miteinander im Mittelpunkt.',
         ],
         ...{ offersTitle: shared.offersTitle.de, galleryTitle: shared.galleryTitle.de, eventsTitle: shared.eventsTitle.de },
-        ctaTitle: 'Sei dabei!', ctaText: 'Schreib uns, wir melden uns bei dir.',
+        ctaTitle: 'Sei dabei!', ctaText: 'Schreib uns, wir freuen uns auf dich.',
       },
       tr: {
-        eyebrow: 'Gençlik Platformu', title: 'Birlikte büyü, geleceği şekillendir',
-        intro: 'Gençler ve üniversite öğrencileri için gruplar, kariyer ve akran buluşmaları ile sosyal etkinlikler.',
+        eyebrow: 'Gençlik Platformu', title: 'Birlikte paylaş, yaratıcı üret',
+        intro: 'Gençler ve genç yetişkinler için yaratıcı atölyeler, kültür buluşmaları, Girls’ Night etkinlikleri ve piknikler.',
         body: [
-          'Gençlik ve Üniversite Platformu; genç insanların fikir alışverişi yaptığı, birbirinden öğrendiği ve kendi fikirlerini hayata geçirdiği bir yerdir.',
-          'Piknik ve film gecelerinden kitap kulüplerine, başvuru eğitiminden kariyer sohbetlerine: üniversite ve meslek yolunda yanınızdayız, gönüllülüğü destekliyoruz.',
+          'Gençlik Platformumuz; gençlerin bir araya geldiği, birlikte ürettiği, eğlendiği ve yeni dostluklar kurduğu samimi ve canlı bir buluşma noktasıdır.',
+          'Mum ve kitap ayracı atölyelerinden iftar sofralarına, punsch eşliğinde kış buluşmalarından müzikli ve hennalı Girls’ Night akşamlarına ve açık hava pikniklerine kadar her etkinlikte sıcak bir topluluk ruhu yaşatıyoruz.',
         ],
         ...{ offersTitle: shared.offersTitle.tr, galleryTitle: shared.galleryTitle.tr, eventsTitle: shared.eventsTitle.tr },
-        ctaTitle: 'Sen de katıl!', ctaText: 'Bize yaz, sana dönelim.',
+        ctaTitle: 'Sen de katıl!', ctaText: 'Bize yaz, seni de aramızda görelim.',
       },
       en: {
-        eyebrow: 'Youth Platform', title: 'Grow together, shape the future',
-        intro: 'Groups, career and peer meet-ups and social activities for young people and students.',
+        eyebrow: 'Youth Platform', title: 'Experience together, create together',
+        intro: 'Creative workshops, seasonal gatherings, Girls’ Nights and outdoor picnics for youth and young adults.',
         body: [
-          'The youth and student platform is a place where young people exchange ideas, learn from each other and bring their own ideas to life.',
-          'From picnics and movie nights to book clubs and application training: we accompany the path into study and work and encourage volunteering.',
+          'Our Youth Platform is a welcoming, lively space where young people come together, get creative, have fun and build lasting friendships.',
+          'From candle and bookmark workshops to warm Iftar dinners, winter punch nights, Girls’ Nights with music and henna, and outdoor picnics—togetherness is at the heart of everything we do.',
         ],
         ...{ offersTitle: shared.offersTitle.en, galleryTitle: shared.galleryTitle.en, eventsTitle: shared.eventsTitle.en },
-        ctaTitle: 'Join us!', ctaText: 'Write to us and we will get back to you.',
+        ctaTitle: 'Join us!', ctaText: 'Write to us—we would love to welcome you.',
       },
     },
   },
+
 
   /* ------------------------------ Frauen ------------------------------ */
   women: {
@@ -240,7 +255,12 @@ export const themes: Record<ThemeKey, ThemeContent> = {
     eventCategory: 'women',
     platformSub: true,
     hero: '/pages/women-hero.jpg',
-    gallery: ['/pages/women-1.jpg', '/pages/women-2.jpg', '/pages/women-3.jpg'],
+    // holds up to 6 images
+    gallery: [
+      '/pages/women-1.jpg', 
+      '/pages/women-2.jpg', 
+      '/pages/women-3.jpg'
+    ],
     offers: [
       { icon: 'coffee', tone: 'accent', text: {
         de: { title: 'Soziale Treffen', text: 'Offene Treffen bei Tee und Gebäck, zum Kennenlernen, Reden und Ankommen.' },

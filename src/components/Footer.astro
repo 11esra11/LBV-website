@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/ui';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { site } from '../config/site';
 
 interface Props {
   lang?: Lang;
@@ -9,22 +10,9 @@ interface Props {
 const lang: Lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// ➜ Gerçek bilgileri sadece bu bloktan güncelle
 const org = {
-  name: 'Luisen Bildungsverein e.V.',
+  ...site.org,
   logo: '/lbv-logo/logokesik.jpg',
-  street: 'Musterstraße 1',
-  city: '64283 Darmstadt',
-  email: 'info@luisen-bildungsverein.de',
-  phone: '+49 6151 000000',
-  phoneHref: '+496151000000',
-  paypalUrl: 'https://www.paypal.com/donate/?hosted_button_id=PLATZHALTER',
-  bank: {
-    holder: 'Luisen Bildungsverein e.V.',
-    iban: 'DE00 0000 0000 0000 0000 00',
-    bic: 'XXXXDEXXXXX',
-    name: 'Musterbank Darmstadt',
-  },
 };
 
 const homeHref = getLocalizedPath('/', lang);

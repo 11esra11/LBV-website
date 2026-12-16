@@ -13,7 +13,14 @@ const handle = '@lbv_darmstadt';
 const profileUrl = 'https://www.instagram.com/lbv_darmstadt/';
 
 // ➜ Gerçek gönderi: { image: '/instagram/1.jpg', url: 'https://www.instagram.com/p/XXXX/' }
-const posts: { image?: string; url?: string }[] = [{}, {}, {}, {}, {}, {}];
+const posts: { image?: string; url?: string }[] = [
+  {image: '/instagram/1.jpg', url: 'https://beispiel/'}, 
+  {}, 
+  {}, 
+  {}, 
+  {}, 
+  {}
+];
 
 const postAlt = t('instagram.postAlt').replace('{handle}', handle);
 

@@ -36,35 +36,99 @@ export const events: AppEvent[] = [
       en: { title: 'Kids’ Creative Workshop', desc: 'Crafting, painting and creating for children.' },
     },
   },
-  {
-    id: 'bewerbungstraining',
-    iso: '2026-12-05',
-    time: '16:00',
-    location: 'Lernzentrum Darmstadt',
-    category: 'youth',
-    text: {
-      de: { title: 'Bewerbungstraining für Jugendliche', desc: 'Lebenslauf, Anschreiben, Vorstellungsgespräch.' },
-      tr: { title: 'Gençler için Başvuru Eğitimi', desc: 'Özgeçmiş, ön yazı ve iş görüşmesi.' },
-      en: { title: 'Job Application Training for Young People', desc: 'CV, cover letter and job interview.' },
-    },
-  },
-  {
-    id: 'dialogabend',
-    iso: '2026-12-12',
-    time: '18:30',
-    location: 'Vereinsräume Darmstadt',
+
+    {
+    id: 'henna-abend-2',
+    iso: '2026-10-23',
+    time: '17:00',
+    location: 'Schleiermacherstraße 20a, 64283 Darmstadt',
     category: 'dialog',
     text: {
-      de: { title: 'Dialogabend: Zusammenleben in Darmstadt', desc: 'Gesprächsrunde mit Gästen aus der Stadtgesellschaft.' },
-      tr: { title: 'Diyalog Akşamı: Darmstadt’ta birlikte yaşam', desc: 'Şehirden konuklarla sohbet toplantısı.' },
-      en: { title: 'Dialogue evening: living together in Darmstadt', desc: 'Discussion round with guests from the city.' },
+      de: {
+        title: '2. Traditioneller Henna-Abend',
+        desc: 'Ein festlicher Kulturabend mit Musik, Henna-Malerei, traditionellen Köstlichkeiten und herzlicher Begegnung.',
+      },
+      tr: {
+        title: '2. Geleneksel Kına Gecesi (Henna-Abend)',
+        desc: 'Müzik, kına sanatı, geleneksel ikramlar ve samimi sohbetlerle dolu renkli bir kültür akşamı.',
+      },
+      en: {
+        title: '2nd Traditional Henna Evening',
+        desc: 'A festive cultural evening featuring music, henna art, traditional treats and warm intercultural exchange.',
+      },
     },
   },
+  {
+    id: 'dialog-plaetzchen-workshop',
+    iso: '2026-12-18',
+    time: '17:00',
+    location: 'Fokus Lernzentrum',
+    category: 'dialog',
+    text: {
+      de: {
+        title: 'Plätzchen-Workshop & Wintertreff',
+        desc: 'Gemeinsames Backen und Verzieren von Plätzchen in gemütlicher vorweihnachtlicher Atmosphäre.',
+      },
+      tr: {
+        title: 'Kurabiye Atölyesi (Plätzchen-Workshop)',
+        desc: 'Sıcak kış atmosferinde birlikte kurabiye pişirdiğimiz ve süslediğimiz keyifli buluşma.',
+      },
+      en: {
+        title: 'Cookie Baking Workshop & Winter Get-Together',
+        desc: 'Baking and decorating seasonal cookies together in a cosy pre-Christmas atmosphere.',
+      },
+    },
+  },
+
+  {
+    id: 'iftar-begegnung',
+    iso: '2027-02-13',
+    time: '17:45',
+    location: 'Arheilgen, Darmstadt',
+    category: 'dialog',
+    text: {
+      de: {
+        title: 'Iftar & Begegnung',
+        desc: 'Gemeinsames Fastenbrechen und herzlicher Austausch – offen für Nachbarinnen, Nachbarn und Freunde.',
+      },
+      tr: {
+        title: 'İftar & Buluşma',
+        desc: 'Komşularımız ve dostlarımızla bir araya geldiğimiz, herkese açık ortak iftar sofrası.',
+      },
+      en: {
+        title: 'Iftar & Encounter',
+        desc: 'Breaking the fast together with warm conversation—open to neighbours, friends and all guests.',
+      },
+    },
+  },
+
+  {
+    id: 'jugend-weihnachtsevent',
+    iso: '2026-12-12',
+    time: '16:00',
+    location: 'Fokus Lernzentrum',
+    category: 'youth',
+    text: {
+      de: {
+        title: 'Weihnachts-Event: Punsch, Plätzchen & Karten',
+        desc: 'Gemütlicher Winterabend mit warmem Punsch, gemeinsamem Plätzchenverzieren und dem Basteln von Weihnachtskarten.',
+      },
+      tr: {
+        title: 'Kış & Noel Buluşması: Punsch, Kurabiye & Kart Atölyesi',
+        desc: 'Sıcak punsch eşliğinde kurabiye süslediğimiz ve tebrik kartları hazırladığımız keyifli kış akşamı.',
+      },
+      en: {
+        title: 'Winter & Christmas Event: Punch, Cookies & Cards',
+        desc: 'Cosy winter evening with warm punch, cookie decorating and crafting seasonal greeting cards together.',
+      },
+    },
+  },
+
   {
     id: 'musik-kurse',
     iso: '2026-12-19',
     time: '17:00',
-    location: 'Schleiermacherstraße 20a, 64283 Darmstadt',
+    location: 'LBV Darmstadt',
     category: 'culture',
     text: {
       de: { title: 'Musik-Kurse: Geige, Gitarre & Ney', desc: 'Geige (7–10 J.), Gitarre & Ney für Anfänger (80 € pro Kurs). Info & Anmeldung (WhatsApp): +49 152 13019632.' },
@@ -72,40 +136,48 @@ export const events: AppEvent[] = [
       en: { title: 'Music Courses: Violin, Guitar & Ney', desc: 'Violin (ages 7–10), Guitar & Ney for beginners (€80 per course). Info & registration (WhatsApp): +49 152 13019632.' },
     },
   },
+
   {
-    id: 'iftar-begegnung',
-    iso: '2027-02-20',
-    time: '18:00',
+    id: 'weltreise-kulturabend',
+    iso: '2027-01-24',
+    time: '17:00',
     location: 'Vereinsräume Darmstadt',
-    category: 'dialog',
-    text: {
-      de: { title: 'Iftar & Begegnung', desc: 'Gemeinsames Fastenbrechen, offen für alle.' },
-      tr: { title: 'İftar & Buluşma', desc: 'Herkese açık ortak iftar.' },
-      en: { title: 'Iftar & Encounter', desc: 'Breaking the fast together, open to everyone.' },
-    },
-  },
-  {
-    id: 'herbstpicknick',
-    iso: '2026-10-11',
-    time: '13:00',
-    location: 'Darmstadt',
     category: 'youth',
     text: {
-      de: { title: 'Herbstpicknick', desc: 'Gemeinsamer Nachmittag im Freien.' },
-      tr: { title: 'Sonbahar pikniği', desc: 'Açık havada ortak bir öğleden sonra.' },
-      en: { title: 'Autumn picnic', desc: 'A shared afternoon outdoors.' },
+      de: {
+        title: 'Weltreise-Abend: Kulturen entdecken & genießen',
+        desc: 'Verschiedene Länderstationen mit Essen, Musik und Traditionen – inklusive eigenem Kultur-Reisepass zum Abstempeln und frisch gebackenen Waffeln!',
+      },
+      tr: {
+        title: 'Kültürler Yolculuğu: Ülke İstasyonları & Waffle Akşamı',
+        desc: 'Farklı ülkelerin yemekleri, müzikleri ve kültürleriyle tanışacağınız istasyonlar, damgalı özel kültür pasaportu ve taze waffle ikramı!',
+      },
+      en: {
+        title: 'World Tour Night: Discover & Taste Cultures',
+        desc: 'Country stations showcasing food, music and traditions—complete with your own stampable culture passport and freshly baked waffles!',
+      },
     },
   },
+
   {
-    id: 'gespraechsabend',
-    iso: '2026-09-26',
+    id: 'jugend-iftar',
+    iso: '2027-02-27',
     time: '18:00',
     location: 'Vereinsräume Darmstadt',
-    category: 'dialog',
+    category: 'youth',
     text: {
-      de: { title: 'Interkultureller Gesprächsabend', desc: 'Austausch über Erfahrungen und Perspektiven.' },
-      tr: { title: 'Kültürlerarası sohbet akşamı', desc: 'Deneyim ve bakış açıları üzerine paylaşım.' },
-      en: { title: 'Intercultural conversation evening', desc: 'Exchange of experiences and perspectives.' },
+      de: {
+        title: 'Gemeinsamer Jugend-Iftar',
+        desc: 'Herzliches Fastenbrechen in geselliger Runde mit gutem Essen, Gesprächen und Gemeinschaft für Jugendliche und Studierende.',
+      },
+      tr: {
+        title: 'Gençlik İftar Buluşması',
+        desc: 'Gençler ve üniversite öğrencileri için samimi sohbetler ve ortak sofra eşliğinde sıcak bir iftar akşamı.',
+      },
+      en: {
+        title: 'Youth Community Iftar',
+        desc: 'Warm breaking of the fast together with good food, lively conversation and community for youth and students.',
+      },
     },
   },
 ];

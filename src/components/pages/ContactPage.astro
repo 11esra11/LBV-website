@@ -48,7 +48,7 @@ const icon = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pr
           </div>
           <div class={card}>
             <span class={icon}><Clock class="h-[18px] w-[18px]" aria-hidden="true" /></span>
-            <p class="text-sm"><span class="block font-semibold text-slate-900">{copy.hours}</span>{copy.hoursText}</p>
+            <p class="text-sm"><span class="block font-semibold text-slate-900">{copy.hours}</span><span set:html={copy.hoursText} /></p>
           </div>
         </address>
 
